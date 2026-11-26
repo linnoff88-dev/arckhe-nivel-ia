@@ -1,5 +1,5 @@
 {
- "nota": "Exemplo real agregado: mediçêo do trabalho do Nei Maldaner (INEMA) nos últimos 30 dias até a data. Só totais: sem pedidos, pastas nem sites.",
+ "nota": "Exemplo real agregado: mediçêo do trabalho do Nei Maldaner (ARCKHÉ) nos últimos 30 dias até a data. Só totais: sem pedidos, pastas nem sites.",
  "gerado_em": "2026-11-12T23:28:02-03:00",
  "dias": 30,
  "escada": {
@@ -220,7 +220,7 @@
    "sozinha": 23
   },
   {
-   "conexao": "serviço:metricool-inematds",
+   "conexao": "serviço:metricool-linnoff88-dev",
    "sessoes": 299,
    "sozinha": 271
   },

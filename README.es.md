@@ -1,6 +1,6 @@
 # nivel-ia: ¿en qué peldaño está la IA en tu trabajo?
 
-[![Escalera de la IA: AL1 a AL5](guia/assets/banner-es.jpg)](https://inematds.github.io/nivel-ia/guia/es/)
+[![Escalera de la IA: AL1 a AL5](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ Sin medir, no sabes qué sigues haciendo a mano, qué ya hace la IA por sí sola
 
 ## 📖 Guía de uso
 
-Guía completa (página de presentación + paso a paso): **https://inematds.github.io/nivel-ia/guia/es/**
+Guía completa (página de presentación + paso a paso): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
 
 ## En detalle
 
@@ -31,7 +31,7 @@ La escalera completa, con **cómo subir cada peldaño y cuándo bajar**, está e
 Quién lo hace: 🧠 tú · ⚙️ script o temporizador
 
 1. 🧠 **Lee la escalera** y elige 3 tareas que haces todas las semanas: [ESCADA.md (en portugués)](ESCADA.md).
-2. 🧠 **En papel:** imprime la ficha (https://inematds.github.io/nivel-ia/kit/ficha-papel.es.html) y anota una línea por tarea (fecha, tarea, ¿crítica? s/n, peldaño 1 a 5, minutos, conexión usada, ¿corregí? n/p/g, ¿error grave? s/n). Sirve para cualquier IA y para lo que haces sin IA (AL1).
+2. 🧠 **En papel:** imprime la ficha (https://linnoff88-dev.github.io/arckhe-/kit/ficha-papel.es.html) y anota una línea por tarea (fecha, tarea, ¿crítica? s/n, peldaño 1 a 5, minutos, conexión usada, ¿corregí? n/p/g, ¿error grave? s/n). Sirve para cualquier IA y para lo que haces sin IA (AL1).
 3. 🧠 **Digitaliza la ficha** (opcional): copia `kit/papel-modelo.csv` en `registro/papel.csv`, ábrelo en una hoja de cálculo, escribe las líneas y guárdalo como CSV. Compruébalo con `python3 medir/nivel.py papel`. Si solo usas la ficha, puedes omitir los pasos 4 y 6: el informe sale solo con ella.
 4. ⚙️ **Automático:** `python3 medir/nivel.py varrer --dias 30` lee los registros de Claude Code y Codex de esta computadora y los guarda en `registro/sessoes.json`.
 5. ⚙️ **Informe:** `python3 medir/nivel.py relatorio --lang es` genera la escalera, las tareas, el próximo peldaño de cada una, las conexiones, «quién puede subir ahora» y **«Tu plan para subir»** (las 3 tareas que más mueven tu número, con la ganancia en puntos y el paso concreto de cada una; el plan queda en el informe, no en el certificado) en `registro/relatorio.md` (combina la ficha en papel si existe).
@@ -47,12 +47,12 @@ Una página con el % de tu trabajo realizado por la IA, la escala AL1–AL5, las
 
 **La forma más fácil (forma B): pídeselo a tu IA.** Abre Claude Code o Codex y pega esto (cambia el nombre). ¿Datos confidenciales? Usa el método de la terminal, justo abajo (consulta Privacidad).
 
-> Descarga el kit https://github.com/inematds/nivel-ia en una carpeta nivel-ia (si ya existe, úsala), mide mis últimos 30 días con `python3 medir/nivel.py varrer --dias 30` y `python3 medir/nivel.py relatorio --lang es`, genera mi certificado con `python3 medir/certificado.py --nome "Tu Nombre" --lang es` y abre el certificado en el navegador. Al final, dime dónde quedaron el certificado y el informe y resume en 3 líneas qué resultado dio. No abras el archivo registro/sessoes.json ni envíes mis datos a ningún otro servicio ni sitio.
+> Descarga el kit https://github.com/linnoff88-dev/nivel-ia en una carpeta nivel-ia (si ya existe, úsala), mide mis últimos 30 días con `python3 medir/nivel.py varrer --dias 30` y `python3 medir/nivel.py relatorio --lang es`, genera mi certificado con `python3 medir/certificado.py --nome "Tu Nombre" --lang es` y abre el certificado en el navegador. Al final, dime dónde quedaron el certificado y el informe y resume en 3 líneas qué resultado dio. No abras el archivo registro/sessoes.json ni envíes mis datos a ningún otro servicio ni sitio.
 
 **Hazlo tú, comando por comando** (Linux o Mac; en Windows, WSL; Python 3.9+; haber usado Claude Code o Codex en esta máquina):
 
 ```bash
-git clone https://github.com/inematds/nivel-ia && cd nivel-ia
+git clone https://github.com/linnoff88-dev/nivel-ia && cd nivel-ia
 python3 medir/nivel.py varrer --dias 30          # 1. mide los últimos 30 días (nada sale de la máquina)
 python3 medir/nivel.py relatorio --lang es                 # 2. prepara el informe
 python3 medir/certificado.py --nome "Tu Nombre" --lang es   # 3. genera el certificado
@@ -72,7 +72,7 @@ Período más largo (p. ej., 90 días), sin modificar el registro diario: `pytho
 
 ## Requisitos
 
-Terminal, Python 3.9 o posterior (solo biblioteca estándar, sin instalar nada) y git para descargarlo (o descarga el ZIP: https://github.com/inematds/nivel-ia/archive/refs/heads/main.zip). Linux o macOS (en Windows, usa WSL). El temporizador usa systemd (Linux). Sin red, sin API: nada sale de tu computadora.
+Terminal, Python 3.9 o posterior (solo biblioteca estándar, sin instalar nada) y git para descargarlo (o descarga el ZIP: https://github.com/linnoff88-dev/nivel-ia/archive/refs/heads/main.zip). Linux o macOS (en Windows, usa WSL). El temporizador usa systemd (Linux). Sin red, sin API: nada sale de tu computadora.
 
 ## Qué ve y qué no ve la medición automática
 
@@ -84,7 +84,7 @@ Terminal, Python 3.9 o posterior (solo biblioteca estándar, sin instalar nada) 
 
 ## Ejemplo real
 
-[exemplo/relatorio-agregado.json (en portugués)](exemplo/relatorio-agregado.json): medición del trabajo de Nei Maldaner (INEMA) durante 30 días, solo con totales (sin pedidos, carpetas ni sitios).
+[exemplo/relatorio-agregado.json (en portugués)](exemplo/relatorio-agregado.json): medición del trabajo de Nei Maldaner (ARCKHÉ) durante 30 días, solo con totales (sin pedidos, carpetas ni sitios).
 
 [exemplo/avanco-al5.es.md](exemplo/avanco-al5.es.md): hasta dónde hemos llegado en AL5 — 97.066 ejecuciones automáticas en 62 rutinas, 99,9 % de acierto, 919 horas devueltas, y por qué AL5 parece menor de lo que es cuando se cuenta por tiempo.
 
@@ -98,4 +98,4 @@ Terminal, Python 3.9 o posterior (solo biblioteca estándar, sin instalar nada) 
 
 `registro/` queda fuera de git. Se guarda una versión breve del primer pedido de cada sesión, con las claves, los correos electrónicos y los números largos reemplazados por `[oculto]`.
 
-Licencia MIT · kit abierto y gratuito · [inema.club](https://inema.club)
+Licencia MIT · kit abierto y gratuito · [ARCKHÉ AI](https://ARCKHÉ AI)

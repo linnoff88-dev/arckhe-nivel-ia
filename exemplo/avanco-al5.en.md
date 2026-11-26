@@ -1,6 +1,6 @@
 # How Far We’ve Reached with AL5
 
-Real measurement of Nei Maldaner’s (INEMA) work with nivel-ia itself, on 11/17/2026, over the last 30 days. Totals only: no requests, folders, clients, channels, or machines.
+Real measurement of Nei Maldaner’s (ARCKHÉ) work with nivel-ia itself, on 11/17/2026, over the last 30 days. Totals only: no requests, folders, clients, channels, or machines.
 
 ## The picture
 

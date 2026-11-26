@@ -1,6 +1,6 @@
 # CLAUDE.md — nivel-ia
 
-Kit da escada AL1–AL5 (medir no papel ou automático, conexões, subir/descer). Guia em guia/ (PT) + guia/en + guia/es; README em 3 idiomas. Autor dos commits: inematds <inematds@gmail.com>. A regra de subir/descer vive em 4 lugares que precisam bater: ESCADA.md, kit/ficha-papel*.html, medir/nivel.py (CRITERIO, DESCER_GRANDES) e o guia.
+Kit da escada AL1–AL5 (medir no papel ou automático, conexões, subir/descer). Guia em guia/ (PT) + guia/en + guia/es; README em 3 idiomas. Autor dos commits: linnoff88-dev <linnoff88-dev@gmail.com>. A regra de subir/descer vive em 4 lugares que precisam bater: ESCADA.md, kit/ficha-papel*.html, medir/nivel.py (CRITERIO, DESCER_GRANDES) e o guia.
 
 ## Self-learning
 

@@ -144,7 +144,7 @@
   "proj_nota": "Proyectando la curva de las semanas medidas (crecimiento en S, que se desacelera al acercarse al 100%). Es una proyección, no una profecía.",
   "sem_tendencia": "Todavía no se midió una tendencia al alza (se necesitan al menos 4 semanas de uso). Vuelve a medir en las próximas semanas.",
   "escada": "La escalera",
-  "rodape": "Medición registrada por el kit abierto <b>nivel-ia</b> (inematds.github.io/nivel-ia). Los números provienen de los registros de la propia máquina; no es una evaluación oficial.",
+  "rodape": "Medición registrada por el kit abierto <b>nivel-ia</b> (linnoff88-dev.github.io/arckhe-nivel-ia). Los números provienen de los registros de la propia máquina; no es una evaluación oficial.",
   "emitido": "Emitido el <b>{data}</b>",
   "botao": "Guardar en PDF / imprimir",
   "graf_aria": "Evolución semana a semana del trabajo dirigido por la IA",

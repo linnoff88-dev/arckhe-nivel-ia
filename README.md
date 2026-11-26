@@ -6,7 +6,7 @@
 </div>
 
 
-[![Escada da IA: AL1 a AL5](guia/assets/banner.jpg)](https://inematds.github.io/nivel-ia/guia/)
+[![Escada da IA: AL1 a AL5](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/)
 
 **ê°Å¸â¡Â§ê°Å¸â¡Â· [PortuguêÂªs](README.md) êÂ· ê°Å¸â¡Âºê°Å¸â¡Â¸ [English](README.en.md) êÂ· ê°Å¸â¡Âªê°Å¸â¡Â¸ [EspaêÂ±ol](README.es.md)**
 
@@ -16,7 +16,7 @@ Sem medir, vocêÂª nêÂ£o sabe o que ainda faz na mêÂ£o, o que a IA
 
 ## ê°Å¸ââ Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/nivel-ia/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-/guia/**
 
 ## Em detalhe
 
@@ -37,7 +37,7 @@ A escada completa, com **como subir cada degrau e quando descer**, estêÂ¡ e
 Quem faz: ê°Å¸Â§Â  vocêÂª êÂ· ê¢Å¡â¢ê¯Â¸Â script ou timer
 
 1. ê°Å¸Â§Â  **Leia a escada** e escolha 3 tarefas que vocêÂª faz toda semana: [ESCADA.md](ESCADA.md).
-2. ê°Å¸Â§Â  **No papel:** imprima a ficha (https://inematds.github.io/nivel-ia/kit/ficha-papel.html) e anote uma linha por tarefa (data, tarefa, crêÂ­tica? s/n, degrau 1 a 5, minutos, conexêÂ£o usada, corrigi? n/p/g, erro grave? s/n). Serve para qualquer IA e para o que vocêÂª faz sem IA (AL1).
+2. ê°Å¸Â§Â  **No papel:** imprima a ficha (https://linnoff88-dev.github.io/arckhe-/kit/ficha-papel.html) e anote uma linha por tarefa (data, tarefa, crêÂ­tica? s/n, degrau 1 a 5, minutos, conexêÂ£o usada, corrigi? n/p/g, erro grave? s/n). Serve para qualquer IA e para o que vocêÂª faz sem IA (AL1).
 3. ê°Å¸Â§Â  **Digite a ficha** (opcional): copie `kit/papel-modelo.csv` para `registro/papel.csv`, abra numa planilha, digite as linhas e salve como CSV. Confira com `python3 medir/nivel.py papel`. Quem sêÂ³ usa a ficha pode pular os passos 4 e 6: o relatêÂ³rio sai sêÂ³ com ela.
 4. ê¢Å¡â¢ê¯Â¸Â **AutomêÂ¡tico:** `python3 medir/nivel.py varrer --dias 30` lêÂª os logs do Claude Code e do Codex desta mêÂ¡quina e grava `registro/sessoes.json`.
 5. ê¢Å¡â¢ê¯Â¸Â **RelatêÂ³rio:** `python3 medir/nivel.py relatorio` monta a escada, as tarefas, o prêÂ³ximo degrau de cada uma, as conexêÂµes, "quem pode subir agora" e **"Seu plano para subir"** (as 3 tarefas que mais mexem no seu nêÂºmero, com o ganho em pontos e o passo concreto de cada uma; o plano fica no relatêÂ³rio, nêÂ£o no certificado) em `registro/relatorio.md` (junta a ficha de papel se existir).
@@ -54,12 +54,12 @@ Uma pêÂ¡gina com o % do seu trabalho conduzido pela IA, a escada AL1ê¢â�
 
 **Jeito mais fêÂ¡cil (forma B): peêÂ§a êÂ  sua IA.** Abra o Claude Code ou o Codex e cole (troque o nome). Dados confidenciais? Use o jeito do terminal, logo abaixo (veja Privacidade).
 
-> Baixe o kit https://github.com/inematds/nivel-ia numa pasta nivel-ia (se jêÂ¡ existir, use ela), meêÂ§a os meus êÂºltimos 30 dias com `python3 medir/nivel.py varrer --dias 30` e `python3 medir/nivel.py relatorio`, gere o meu certificado com `python3 medir/certificado.py --nome "Seu Nome"` e abra o certificado no navegador. No fim, me diga onde ficaram o certificado e o relatêÂ³rio e resuma em 3 linhas o que deu. NêÂ£o abra o arquivo registro/sessoes.json e nêÂ£o envie os meus dados para nenhum outro serviêÂ§o nem site.
+> Baixe o kit https://github.com/linnoff88-dev/nivel-ia numa pasta nivel-ia (se jêÂ¡ existir, use ela), meêÂ§a os meus êÂºltimos 30 dias com `python3 medir/nivel.py varrer --dias 30` e `python3 medir/nivel.py relatorio`, gere o meu certificado com `python3 medir/certificado.py --nome "Seu Nome"` e abra o certificado no navegador. No fim, me diga onde ficaram o certificado e o relatêÂ³rio e resuma em 3 linhas o que deu. NêÂ£o abra o arquivo registro/sessoes.json e nêÂ£o envie os meus dados para nenhum outro serviêÂ§o nem site.
 
 **VocêÂª mesmo, comando por comando** (Linux ou Mac; no Windows, WSL; Python 3.9+; ter usado o Claude Code ou o Codex nesta mêÂ¡quina):
 
 ```bash
-git clone https://github.com/inematds/nivel-ia && cd nivel-ia
+git clone https://github.com/linnoff88-dev/nivel-ia && cd nivel-ia
 python3 medir/nivel.py varrer --dias 30          # 1. mede os êÂºltimos 30 dias (nada sai da mêÂ¡quina)
 python3 medir/nivel.py relatorio                 # 2. monta o relatêÂ³rio
 python3 medir/certificado.py --nome "Seu Nome"   # 3. gera o certificado (em inglêÂªs/espanhol: --lang en / --lang es)
@@ -79,7 +79,7 @@ PerêÂ­odo maior (ex.: 90 dias), sem mexer no registro diêÂ¡rio: `pytho
 
 ## Requisitos
 
-Terminal, Python 3.9 ou mais novo (sêÂ³ biblioteca padrêÂ£o, sem instalar nada) e git para baixar (ou baixe o ZIP: https://github.com/inematds/nivel-ia/archive/refs/heads/main.zip). Linux ou macOS (no Windows, use o WSL). O timer usa systemd (Linux). Sem rede, sem API: nada sai da sua mêÂ¡quina.
+Terminal, Python 3.9 ou mais novo (sêÂ³ biblioteca padrêÂ£o, sem instalar nada) e git para baixar (ou baixe o ZIP: https://github.com/linnoff88-dev/nivel-ia/archive/refs/heads/main.zip). Linux ou macOS (no Windows, use o WSL). O timer usa systemd (Linux). Sem rede, sem API: nada sai da sua mêÂ¡quina.
 
 ## O que a mediêÂ§êÂ£o automêÂ¡tica vêÂª e nêÂ£o vêÂª
 
@@ -91,7 +91,7 @@ Terminal, Python 3.9 ou mais novo (sêÂ³ biblioteca padrêÂ£o, sem insta
 
 ## Exemplo real
 
-[exemplo/relatorio-agregado.json](exemplo/relatorio-agregado.json): a mediêÂ§êÂ£o do trabalho do Nei Maldaner (INEMA) em 30 dias, sêÂ³ com totais (sem pedidos, pastas nem sites).
+[exemplo/relatorio-agregado.json](exemplo/relatorio-agregado.json): a mediêÂ§êÂ£o do trabalho do Nei Maldaner (ARCKHÉ) em 30 dias, sêÂ³ com totais (sem pedidos, pastas nem sites).
 
 [exemplo/avanco-al5.md](exemplo/avanco-al5.md): atêÂ© onde jêÂ¡ chegamos no AL5 ê¢â¬â 97.066 execuêÂ§êÂµes automêÂ¡ticas em 62 rotinas, 99,9% de acerto, 919 horas devolvidas, e por que o AL5 parece menor do que êÂ© quando a conta êÂ© por tempo.
 
@@ -105,7 +105,7 @@ Terminal, Python 3.9 ou mais novo (sêÂ³ biblioteca padrêÂ£o, sem insta
 
 `registro/` fica fora do git. O primeiro pedido de cada sessêÂ£o êÂ© guardado curto e com chaves, e-mails e nêÂºmeros longos trocados por `[oculto]`.
 
-LicenêÂ§a MIT êÂ· kit aberto e gratuito êÂ· [inema.club](https://inema.club)
+LicenêÂ§a MIT êÂ· kit aberto e gratuito êÂ· [ARCKHÉ AI](https://ARCKHÉ AI)
 
 ---
 

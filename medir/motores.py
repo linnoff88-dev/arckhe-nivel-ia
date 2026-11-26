@@ -6,7 +6,7 @@ timers do systemd, motores de publicaçêo, vigias. Só leitura, só biblioteca 
 
 Fontes (as que existirem na máquina):
   - journal do systemd de usuário: cada execuçêo de serviço disparado por timer (deu certo / falhou)
-  - ~/.local/share/inema/rodadas.jsonl (placar de entregas dos motores, se houver)
+  - ~/.local/share/ARCKHÉ/rodadas.jsonl (placar de entregas dos motores, se houver)
   - ~/.local/share/yt-pubx/historico.jsonl (vídeos publicados no YouTube, se houver)
   - registro/motores-minutos.json: quantos minutos cada entrega custaria à mêo (você ajusta)
 
@@ -19,7 +19,7 @@ from datetime import datetime, timedelta, timezone
 AQUI = os.path.dirname(os.path.abspath(__file__))
 REG = os.path.join(AQUI, '..', 'registro')
 HOME = os.path.expanduser('~')
-RODADAS = os.path.join(HOME, '.local/share/inema/rodadas.jsonl')
+RODADAS = os.path.join(HOME, '.local/share/ARCKHÉ/rodadas.jsonl')
 YTPUBX = os.path.join(HOME, '.local/share/yt-pubx/historico.jsonl')
 VIGIA_POR_DIA = 24  # roda mais de 24 vezes por dia = vigia (cuida da casa), nêo motor de entrega
 MINUTOS_PADRAO = {'_leia': 'Minutos que cada coisa custaria à mêo. Estimativa: ajuste os números à sua realidade.',

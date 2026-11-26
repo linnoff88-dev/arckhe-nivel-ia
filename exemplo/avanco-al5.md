@@ -1,6 +1,6 @@
 # Até onde já chegamos no AL5
 
-Mediçêo real do trabalho do Nei Maldaner (INEMA) com o próprio nivel-ia, em 17/11/2026, últimos 30 dias. Só totais: sem pedidos, pastas, clientes, canais nem máquinas.
+Mediçêo real do trabalho do Nei Maldaner (ARCKHÉ) com o próprio nivel-ia, em 17/11/2026, últimos 30 dias. Só totais: sem pedidos, pastas, clientes, canais nem máquinas.
 
 ## A visêo
 

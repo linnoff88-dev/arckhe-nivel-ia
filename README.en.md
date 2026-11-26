@@ -1,6 +1,6 @@
 # nivel-ia: What rung is AI on in your work?
 
-[![AI Ladder: AL1 to AL5](guia/assets/banner-en.jpg)](https://inematds.github.io/nivel-ia/guia/en/)
+[![AI Ladder: AL1 to AL5](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ Without measuring, you don’t know what you still do by hand, what AI already d
 
 ## 📖 User guide
 
-Full guide (landing page + walkthrough): **https://inematds.github.io/nivel-ia/guia/en/**
+Full guide (landing page + walkthrough): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
 
 ## In detail
 
@@ -31,7 +31,7 @@ The complete ladder, including **how to move up each rung and when to move down*
 Who does what: 🧠 you · ⚙️ script or timer
 
 1. 🧠 **Read the ladder** and choose 3 tasks you do every week: [ESCADA.md](ESCADA.md) (in Portuguese).
-2. 🧠 **On paper:** print the form (https://inematds.github.io/nivel-ia/kit/ficha-papel.en.html) and write one line per task (date, task, critical? y/n, rung 1 to 5, minutes, connection used, fixed? n/p/g, serious error? y/n). It works with any AI and for work you do without AI (AL1).
+2. 🧠 **On paper:** print the form (https://linnoff88-dev.github.io/arckhe-/kit/ficha-papel.en.html) and write one line per task (date, task, critical? y/n, rung 1 to 5, minutes, connection used, fixed? n/p/g, serious error? y/n). It works with any AI and for work you do without AI (AL1).
 3. 🧠 **Enter the form data** (optional): copy `kit/papel-modelo.csv` to `registro/papel.csv`, open it in a spreadsheet, enter the rows, and save as CSV. Dates on the form must use yyyy-mm-dd (mm/dd/yyyy is read incorrectly). Check it with `python3 medir/nivel.py papel`. If you only use the form, you can skip steps 4 and 6: the report will use only the form data.
 4. ⚙️ **Automatic:** `python3 medir/nivel.py varrer --dias 30` reads Claude Code and Codex logs from this machine and writes `registro/sessoes.json`.
 5. ⚙️ **Report:** `python3 medir/nivel.py relatorio --lang en` builds the ladder, tasks, next rung for each task, connections, “who can move up now” and **“Your plan to move up”** (the 3 tasks that move your number the most, with the gain in points and a concrete step for each; the plan stays in the report, not on the certificate) in `registro/relatorio.md` (and includes the paper form if one exists).
@@ -47,12 +47,12 @@ A page showing the percentage of your work handled by AI, the AL1–AL5 ladder, 
 
 **Easiest way (Option B): ask your AI.** Open Claude Code or Codex and paste this (replace the name). Confidential data? Use the terminal method below (see Privacy).
 
-> Download the kit from https://github.com/inematds/nivel-ia into a folder named nivel-ia (use it if it already exists), measure my last 30 days with `python3 medir/nivel.py varrer --dias 30` and `python3 medir/nivel.py relatorio --lang en`, generate my certificate with `python3 medir/certificado.py --nome "Your Name" --lang en`, and open the certificate in the browser. At the end, tell me where the certificate and report were saved and summarize the results in 3 lines. Do not open the file registro/sessoes.json and do not send my data to any other service or website.
+> Download the kit from https://github.com/linnoff88-dev/nivel-ia into a folder named nivel-ia (use it if it already exists), measure my last 30 days with `python3 medir/nivel.py varrer --dias 30` and `python3 medir/nivel.py relatorio --lang en`, generate my certificate with `python3 medir/certificado.py --nome "Your Name" --lang en`, and open the certificate in the browser. At the end, tell me where the certificate and report were saved and summarize the results in 3 lines. Do not open the file registro/sessoes.json and do not send my data to any other service or website.
 
 **Do it yourself, one command at a time** (Linux or Mac; on Windows, WSL; Python 3.9+; must have used Claude Code or Codex on this machine):
 
 ```bash
-git clone https://github.com/inematds/nivel-ia && cd nivel-ia
+git clone https://github.com/linnoff88-dev/nivel-ia && cd nivel-ia
 python3 medir/nivel.py varrer --dias 30          # 1. measures the last 30 days (nothing leaves the machine)
 python3 medir/nivel.py relatorio --lang en                 # 2. builds the report
 python3 medir/certificado.py --nome "Your Name" --lang en   # 3. generates the certificate
@@ -72,7 +72,7 @@ Longer period (e.g., 90 days), without changing the daily log: `python3 medir/ni
 
 ## Requirements
 
-Terminal, Python 3.9 or newer (standard library only, nothing to install), and git to download it (or download the ZIP: https://github.com/inematds/nivel-ia/archive/refs/heads/main.zip). Linux or macOS (on Windows, use WSL). The timer uses systemd (Linux). No network, no API: nothing leaves your machine.
+Terminal, Python 3.9 or newer (standard library only, nothing to install), and git to download it (or download the ZIP: https://github.com/linnoff88-dev/nivel-ia/archive/refs/heads/main.zip). Linux or macOS (on Windows, use WSL). The timer uses systemd (Linux). No network, no API: nothing leaves your machine.
 
 ## What automatic measurement sees and doesn’t see
 
@@ -84,7 +84,7 @@ Terminal, Python 3.9 or newer (standard library only, nothing to install), and g
 
 ## Real example
 
-[exemplo/relatorio-agregado.json](exemplo/relatorio-agregado.json) (in Portuguese): measurement of Nei Maldaner’s (INEMA) work over 30 days, totals only (no requests, folders, or sites).
+[exemplo/relatorio-agregado.json](exemplo/relatorio-agregado.json) (in Portuguese): measurement of Nei Maldaner’s (ARCKHÉ) work over 30 days, totals only (no requests, folders, or sites).
 
 [exemplo/avanco-al5.en.md](exemplo/avanco-al5.en.md): how far we have come at AL5 — 97,066 automated runs across 62 routines, 99.9% success, 919 hours returned, and why AL5 looks smaller than it is when counted by time.
 
@@ -98,4 +98,4 @@ Terminal, Python 3.9 or newer (standard library only, nothing to install), and g
 
 `registro/` is excluded from git. The first request from each session is stored in a shortened form, with keys, emails, and long numbers replaced by `[oculto]`.
 
-MIT License · open and free kit · [inema.club](https://inema.club)
+MIT License · open and free kit · [ARCKHÉ AI](https://ARCKHÉ AI)

@@ -1,6 +1,6 @@
 # Hasta dónde hemos llegado en AL5
 
-Medición real del trabajo de Nei Maldaner (INEMA) con su propio nivel-ia, el 17/11/2026, en los últimos 30 días. Solo totales: sin pedidos, carpetas, clientes, canales ni máquinas.
+Medición real del trabajo de Nei Maldaner (ARCKHÉ) con su propio nivel-ia, el 17/11/2026, en los últimos 30 días. Solo totales: sin pedidos, carpetas, clientes, canales ni máquinas.
 
 ## La visión
 

@@ -156,7 +156,7 @@ def folha_motores(m, nome):
         maquinas_html = f'<h2>Publicações por canal</h2><table><tr><th>Canal</th><th class="c">Vídeos</th></tr>{canais}</table>'
     return f'''
 <div class="folha">
-  <div class="topo"><span><b>INEMA<span class="ponto">.</span>CLUB</b> · trabalho automático</span><span>motores · vigias · RPA</span></div>
+  <div class="topo"><span><b>ARCKHÉ<span class="ponto">.</span>CLUB</b> · trabalho automático</span><span>motores · vigias · RPA</span></div>
   <h1>Além da IA: o que roda sozinho</h1>
   <p class="quem">Motores e robôs que trabalham sem conversa nenhuma, de</p>
   <div class="nome">{e(nome)}</div>
@@ -180,7 +180,7 @@ def folha_motores(m, nome):
     </div>
   </div>
   <div class="rodape"><div class="linrod"><span>Medido por <b>nivel-ia/medir/motores.py</b> (journal do systemd, placar dos motores, histórico do yt-pubx). Só leitura.</span>
-  <span>Emitido em {data_br(m['gerado_em'][:10])} · <b>inema.club</b></span></div></div>
+  <span>Emitido em {data_br(m['gerado_em'][:10])} · <b>ARCKHÉ AI</b></span></div></div>
 </div>'''
 
 
@@ -286,7 +286,7 @@ ul.esc{{list-style:none;margin:0;padding:0;font-size:12px}} ul.esc li{{margin:2p
 @media screen and (max-width:1150px){{.folha{{width:auto;height:auto;margin:8px;padding-bottom:8mm}} .grade{{grid-template-columns:1fr}} .rodape{{position:static;margin-top:8mm}} .linrod{{flex-direction:column}}}}
 </style></head><body>
 <div class="folha">
-  <div class="topo"><span><b>INEMA<span class="ponto">.</span>CLUB</b> · {C['topo_esq']}</span><span>{C['topo_dir']}</span></div>
+  <div class="topo"><span><b>ARCKHÉ<span class="ponto">.</span>CLUB</b> · {C['topo_esq']}</span><span>{C['topo_dir']}</span></div>
   <h1>{C['h1']}</h1>
   <p class="quem">{C['quem']}</p>
   <div class="nome">{html.escape(nome)}</div>
@@ -308,7 +308,7 @@ ul.esc{{list-style:none;margin:0;padding:0;font-size:12px}} ul.esc li{{margin:2p
   <div class="rodape">
     {f'<div class="avisos">{curta}</div>' if curta else ''}
     <div class="linrod"><span>{C['rodape']}</span>
-    <span>{C['emitido'].format(data=data_br(hoje))} · <b>inema.club</b></span></div>
+    <span>{C['emitido'].format(data=data_br(hoje))} · <b>ARCKHÉ AI</b></span></div>
   </div>
 </div>
 {folha_motores(motores, nome)}

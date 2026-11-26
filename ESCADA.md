@@ -69,4 +69,4 @@ Uma tarefa por vez, **um degrau por vez**. **Quem decide é você.** O relatóri
 
 ## De onde vem esta escada
 
-A escada AL1–AL5 é a do vídeo do Nei Maldaner "Qual o nível que você domina a IA?" (INEMA, 12/11/2026), em que ele mostra a própria mediçêo: 64% do trabalho dele já conduzido pela IA (AL4 + AL5) num mês. É a mesma escada do kit [relogio-2027](https://inematds.github.io/relogio-2027/guia/).
+A escada AL1–AL5 é a do vídeo do Nei Maldaner "Qual o nível que você domina a IA?" (ARCKHÉ, 12/11/2026), em que ele mostra a própria mediçêo: 64% do trabalho dele já conduzido pela IA (AL4 + AL5) num mês. É a mesma escada do kit [relogio-2027](https://linnoff88-dev.github.io/arckhe-/guia/).
