@@ -8,7 +8,7 @@
 - GitHub: inematds/nivel-ia público, Pages por Actions; 3 guias + 3 fichas + banners = 200.
 - Portal: 9bf6c61 (card + projectUpdatesData + EN/ES 10214), inemabuscas df35321, inemapro c6af002.
 - Telegram INEMA.AGENTES: tópico 7175, MENU msg 7193.
-- Vídeo com avatar (escolha do Nei): lives1 OO92qphODKE (legenda não sobe nos lives), embutido no guia PT/EN/ES (#video, b7aa87e), quadro de vídeos do portal 6c807f0, link no inemaytbot (msg 3544). lives1 não tem marca no Metricool: não foi.
+- Vídeo com avatar (escolha do Nei): lives1 OO92qphODKE (legenda nêo sobe nos lives), embutido no guia PT/EN/ES (#video, b7aa87e), quadro de vídeos do portal 6c807f0, link no inemaytbot (msg 3544). lives1 nêo tem marca no Metricool: nêo foi.
 
-## Pendente (decisão do Nei)
-- Card/timer/repo antigo niveis-autonomia: tirar ou manter (não mexido).
+## Pendente (decisêo do Nei)
+- Card/timer/repo antigo niveis-autonomia: tirar ou manter (nêo mexido).

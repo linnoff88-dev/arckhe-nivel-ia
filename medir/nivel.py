@@ -3,14 +3,14 @@
 e registra TODAS as conexões que a IA usou (programas, sites, serviços, agentes, skills).
 
 Só lê arquivos da sua máquina: logs do Claude Code (~/.claude/projects) e do Codex
-(~/.codex*/sessions). Não chama API, não manda nada para fora. Só biblioteca padrão.
+(~/.codex*/sessions). Nêo chama API, nêo manda nada para fora. Só biblioteca padrêo.
 
-A escada (o nível vem do que ficou registrado no log, não de opinião):
-  AL1  você faz sozinho, a IA não entra ........ só no papel (registro/papel.csv)
+A escada (o nível vem do que ficou registrado no log, nêo de opiniêo):
+  AL1  você faz sozinho, a IA nêo entra ........ só no papel (registro/papel.csv)
   AL2  a IA ajuda: você pergunta, ela responde .. conversa com menos de 5 ações da IA por mensagem sua
   AL3  a IA colabora, passo a passo com você .... 5 a 14 ações por mensagem sua
   AL4  a IA conduz e você só revisa ............. 15 ou mais ações por mensagem sua, ou pedido seu feito pelo bot (Telegram)
-  AL5  a IA roda sozinha ......................... sessão aberta por script, bot ou timer (claude -p, codex exec) com até 2 mensagens
+  AL5  a IA roda sozinha ......................... sessêo aberta por script, bot ou timer (claude -p, codex exec) com até 2 mensagens
 
 Uso:
   nivel.py varrer    [--dias 30]          lê os logs e grava registro/sessoes.json
@@ -38,10 +38,10 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 REGISTRO = RAIZ / 'registro'
-PAUSA = 10 * 60          # intervalo maior que 10 min entre duas mensagens não conta como tempo ativo
+PAUSA = 10 * 60          # intervalo maior que 10 min entre duas mensagens nêo conta como tempo ativo
 LIMITE_AL4 = 15          # ações da IA por mensagem sua
 LIMITE_AL3 = 5
-CONVERSA_MIN = 3        # mensagens humanas a partir das quais uma sessão por SDK conta como conversa
+CONVERSA_MIN = 3        # mensagens humanas a partir das quais uma sessêo por SDK conta como conversa
 NOMES = {'AL1': 'Você faz sozinho', 'AL2': 'A IA ajuda', 'AL3': 'A IA colabora',
          'AL4': 'A IA conduz, você revisa', 'AL5': 'A IA roda sozinha'}
 NIVEIS = list(NOMES)
@@ -59,7 +59,7 @@ _PT = None
 
 
 def _d(acao, chave, **p):
-    """decisão com o motivo em português (compatível) + chave e parâmetros para traduzir no relatório"""
+    """decisêo com o motivo em português (compatível) + chave e parâmetros para traduzir no relatório"""
     global _PT
     _PT = _PT or idioma('pt')
     q = dict(p)
@@ -69,7 +69,7 @@ def _d(acao, chave, **p):
 
 SEGREDO = re.compile(r'(sk-[A-Za-z0-9_\-]{12,}|gh[pousr]_[A-Za-z0-9]{20,}|xox[abp]-[A-Za-z0-9\-]{10,}|AIza[0-9A-Za-z_\-]{20,}'
                      r'|[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[a-z]{2,}|\b\d{9,}\b)')
-MOLDURA = re.compile(r'^\s*(# AGENTS\.md instructions|<command-(name|message)>|<environment_context>|<user_instructions>|This session is being continued|Caveat: The messages below)')  # texto que o programa injeta, não é o pedido
+MOLDURA = re.compile(r'^\s*(# AGENTS\.md instructions|<command-(name|message)>|<environment_context>|<user_instructions>|This session is being continued|Caveat: The messages below)')  # texto que o programa injeta, nêo é o pedido
 BASTIDORES = ('claude-mem', 'observer tool', 'you are a claude-mem')
 
 # efeito fora da máquina: publicar, enviar, subir, mexer em servidor
@@ -78,12 +78,12 @@ EXTERNO = re.compile(
     r'curl\s+[^|;]*(-X\s*(POST|PUT|PATCH|DELETE)|\s-d\s|--data|-F\s)|yt-pubx\s+publicar|scp\s|rsync\s.*:|ssh\s|'
     r'sendMessage|send_message|wrangler\s+(deploy|publish)|npm\s+publish|docker\s+push)', re.I)
 LEITURA_MCP = re.compile(r'(^|_)(get|list|read|search|show|query|status|view|fetch|describe|whoami|stats|doctor|find|check|preview|wait)', re.I)
-# comandos de bastidor que não contam como conexão (são o "mexer no arquivo" de todo dia)
+# comandos de bastidor que nêo contam como conexêo (sêo o "mexer no arquivo" de todo dia)
 RUIDO = set('ls cat head tail grep rg find wc echo pwd stat du df jq sort uniq cut tr file which date env printf test [ type ps diff tree '
             'for do done if then fi while cd sed awk xargs timeout bash sh until sleep pgrep kill nohup set export source mkdir cp mv '
             'touch chmod ln rm true false read wait trap exit return local tee basename dirname realpath readlink seq'.split())
 
-HEREDOC = re.compile(r"<<-?\s*['\"]?(\w+)['\"]?.*?\n.*?\n\s*\1\b", re.S)  # corpo de script embutido não é programa
+HEREDOC = re.compile(r"<<-?\s*['\"]?(\w+)['\"]?.*?\n.*?\n\s*\1\b", re.S)  # corpo de script embutido nêo é programa
 PALAVRAS_CODIGO = set('import from def class return assert with as in is not and or print const let var function async await '
                       'elif else try except finally raise pass lambda yield global del break continue new end '
                       'select insert update delete where por para'.split())
@@ -156,8 +156,8 @@ def fecha(s):
     s['inicio'] = min(s['tempos'])
     s['minutos'] = round(ativo(s.pop('tempos')), 1)
     # AL5 = ninguém conversando: aberta por script, bot ou timer (claude -p / codex exec) ou sem nenhuma mensagem sua.
-    # Uma pergunta solta no terminal NÃO é AL5: vai pela conta de ações por mensagem (AL2 a AL4).
-    # Aberta por SDK/exec mas com 3+ mensagens humanas = alguém conversando (app, bot interativo): não é AL5.
+    # Uma pergunta solta no terminal NêO é AL5: vai pela conta de ações por mensagem (AL2 a AL4).
+    # Aberta por SDK/exec mas com 3+ mensagens humanas = alguém conversando (app, bot interativo): nêo é AL5.
     s['automatica'] = (bool(s.get('automatica')) and s['humanos'] < CONVERSA_MIN) or s['humanos'] == 0
     s['primeiro'] = limpa(s['primeiro'])
     s['conexoes'] = dict(s['conexoes'])
@@ -300,7 +300,7 @@ def carregar_tarefas():
 def tarefa_de(texto, tarefas):
     t = texto.lower()
     for nome, _critica, palavras in tarefas:
-        if any(re.search(r'(?<!\w)' + re.escape(p), t) for p in palavras):  # palavra começa ali: 'apagou' não é 'pago'
+        if any(re.search(r'(?<!\w)' + re.escape(p), t) for p in palavras):  # palavra começa ali: 'apagou' nêo é 'pago'
             return nome
     return 'Outras tarefas'
 
@@ -325,7 +325,7 @@ def chave_coluna(k):
     k = re.sub(r'\s+', ' ', k).strip()
     if k in SINONIMOS or k in COLUNAS_PAPEL:
         return SINONIMOS.get(k, k)
-    for nome in sorted(list(SINONIMOS) + COLUNAS_PAPEL + ['critica'], key=len, reverse=True):  # "Degrau (1 a 5)", "Conexão usada (qual IA...)"
+    for nome in sorted(list(SINONIMOS) + COLUNAS_PAPEL + ['critica'], key=len, reverse=True):  # "Degrau (1 a 5)", "Conexêo usada (qual IA...)"
         if k.startswith(nome):
             return SINONIMOS.get(nome, nome)
     return k
@@ -335,7 +335,7 @@ SINONIMOS = {'step': 'nivel', 'degrau': 'nivel', 'peldaño': 'nivel', 'peldano':
              'serious error': 'grave', 'critical': 'critica', 'crítica': 'critica', 'crítico': 'critica', 'critico': 'critica',
              'corrigi': 'corrigi', 'error grave': 'grave', 'erro grave': 'grave', 'minutes': 'minutos', 'tarefa': 'tarefa',
              'date': 'data', 'fecha': 'data', 'task': 'tarefa', 'tarea': 'tarefa', 'level': 'nivel', 'nível': 'nivel',
-             'minutes': 'minutos', 'connection': 'conexao', 'conexão': 'conexao', 'conexion': 'conexao', 'conexión': 'conexao',
+             'minutes': 'minutos', 'connection': 'conexao', 'conexêo': 'conexao', 'conexion': 'conexao', 'conexión': 'conexao',
              'fixed': 'corrigi', 'corregí': 'corrigi', 'corregi': 'corrigi', 'serious': 'grave', 'error grave': 'grave', 'erro grave': 'grave'}
 
 
@@ -344,8 +344,8 @@ def sim(v):
 
 
 def correcao(v):
-    """Coluna corrigi?: n = não precisei · p = correção pequena · g = correção grande (ou não ajudou).
-    Aceita sim/sí/yes/s/y como grande, e no/não/n como nenhuma."""
+    """Coluna corrigi?: n = nêo precisei · p = correçêo pequena · g = correçêo grande (ou nêo ajudou).
+    Aceita sim/sí/yes/s/y como grande, e no/nêo/n como nenhuma."""
     t = str(v).strip().lower()
     if t[:1] == 'p' or t.startswith('small') or t.startswith('leve') or t.startswith('minor'):  # pequena, pequeña, small, leve, minor
         return 'p'
@@ -369,11 +369,11 @@ def ler_papel(arq):
     cols = {chave_coluna(c) for c in (leitor.fieldnames or [])}
     for falta in ('tarefa', 'nivel', 'minutos', 'corrigi', 'grave'):
         if falta not in cols:
-            erros.append(f'coluna "{falta}" não encontrada (cabeçalho lido: {", ".join(leitor.fieldnames or [])})')
+            erros.append(f'coluna "{falta}" nêo encontrada (cabeçalho lido: {", ".join(leitor.fieldnames or [])})')
     vazias = collections.Counter()
     for i, r in enumerate(leitor, 2):
         if None in r or None in r.values():
-            erros.append(f'linha {i}: número de colunas diferente do cabeçalho (vírgula dentro do nome de uma coluna? use só "Conexão usada", sem parênteses)')
+            erros.append(f'linha {i}: número de colunas diferente do cabeçalho (vírgula dentro do nome de uma coluna? use só "Conexêo usada", sem parênteses)')
             continue
         r = {chave_coluna(k): (v or '').strip() for k, v in r.items()}
         for k in ('corrigi', 'grave'):
@@ -396,12 +396,12 @@ def ler_papel(arq):
                                pequena=correcao(r.get('corrigi', '')) == 'p', grave=sim(r.get('grave', ''))))
     for k in ('corrigi', 'grave'):
         if linhas and vazias[k] >= len(linhas):
-            erros.append(f'coluna "{k}" vazia em todas as linhas: sem ela o relatório não sabe se a IA acertou')
+            erros.append(f'coluna "{k}" vazia em todas as linhas: sem ela o relatório nêo sabe se a IA acertou')
     return linhas, erros
 
 
 # ---------------------------------------------------------------- relatório
-FOLGA_DIAS = 3  # registros que começam até 3 dias depois do início pedido não geram aviso
+FOLGA_DIAS = 3  # registros que começam até 3 dias depois do início pedido nêo geram aviso
 
 
 def cobertura(sessoes, dias, agora):
@@ -508,7 +508,7 @@ def plano(tarefas, horas_semana, n=3):
 
 
 # critério para subir AO degrau indicado: (vezes anotadas no degrau atual, máximo de correções GRANDES nessas vezes).
-# AL1 → AL2 não tem critério: é só começar a perguntar (o risco é baixo).
+# AL1 → AL2 nêo tem critério: é só começar a perguntar (o risco é baixo).
 CRITERIO = {'AL3': (10, 1), 'AL4': (20, 2), 'AL5': (50, 2)}
 DESCER_GRANDES = 3  # 3 correções grandes nas últimas 10 vezes = descer (1 erro grave = descer na hora)
 
@@ -520,7 +520,7 @@ def decidir(proximo, linhas, atual=None, critica=False):
     if atual:  # só conta o que foi feito no degrau atual: depois de subir ou descer, a conta recomeça
         linhas = [l for l in linhas if l['nivel'] == atual]
     ult10 = linhas[-10:]
-    pode_descer = atual != 'AL1'  # no AL1 não há para onde descer
+    pode_descer = atual != 'AL1'  # no AL1 nêo há para onde descer
     if critica and atual == 'AL5':
         return _d('descer', 'critica_al5')
     graves = [l for l in ult10 if l.get('grave')]
@@ -549,7 +549,7 @@ def decidir(proximo, linhas, atual=None, critica=False):
 
 def registro_conexoes(sess, papel=()):
     c = {}
-    for p in papel:  # a coluna "conexão" da ficha também é registrada (ChatGPT no navegador, planilha, e-mail...)
+    for p in papel:  # a coluna "conexêo" da ficha também é registrada (ChatGPT no navegador, planilha, e-mail...)
         for nome in re.split(r'\s*[+,;/]\s*', p['conexao']):
             if not nome.strip():
                 continue
@@ -711,7 +711,7 @@ def todas_sessoes(registro, geral=True):
         dias = max(dias, d.get('dias', 0))
         for s in d['sessoes']:
             k = (s.get('fonte'), s.get('arquivo'), round(s.get('inicio') or 0))
-            if s.get('arquivo'):  # sem nome de arquivo (ficha, teste) não há como saber se é a mesma conversa
+            if s.get('arquivo'):  # sem nome de arquivo (ficha, teste) nêo há como saber se é a mesma conversa
                 if k in vistos:
                     continue
                 vistos.add(k)
@@ -723,7 +723,7 @@ def exportar_medicao(registro, saida=None, pasta=None):
     """arquivo para somar em outra máquina: só desta máquina, sem o texto dos pedidos e sem as pastas."""
     local = ler_local(registro)
     if not local:
-        raise ValueError('Ainda não há medição: rode  python3 medir/nivel.py varrer')
+        raise ValueError('Ainda nêo há mediçêo: rode  python3 medir/nivel.py varrer')
     m = local.get('maquina') or maquina_local()
     dados = {'formato': FORMATO, 'maquina': m, 'gerado_em': local.get('gerado_em'), 'dias': local.get('dias', 30),
              'sessoes': sem_texto(local['sessoes'], m)}
@@ -740,7 +740,7 @@ def ler_fonte(caminho, nome=None):
         cands = [x for b in base for x in sorted(b.glob('medicao-*.json'), reverse=True)] + [b / 'sessoes.json' for b in base]
         achou = next((c for c in cands if c.exists()), None)
         if not achou:
-            raise ValueError(f'{p}: não achei medicao-*.json nem sessoes.json')
+            raise ValueError(f'{p}: nêo achei medicao-*.json nem sessoes.json')
         p = achou
     d = json.loads(p.read_text(encoding='utf-8'))
     if d.get('formato') == FORMATO:
@@ -817,7 +817,7 @@ def cmd_maquinas(a):
     if a.tirar:
         arq = a.registro / 'maquinas' / (nome_arquivo(a.tirar) + '.json')
         if not arq.exists():
-            print(f'{a.tirar}: não está em registro/maquinas/', file=sys.stderr)
+            print(f'{a.tirar}: nêo está em registro/maquinas/', file=sys.stderr)
             return 1
         arq.unlink()
         print(f'{a.tirar}: tirada (apaguei {arq})')
@@ -829,7 +829,7 @@ def cmd_exportar(a):
         arq = exportar_medicao(a.registro, a.saida)
     except ValueError as e:
         sys.exit(str(e))
-    print(f'medição para somar: {arq}  (sem o texto dos pedidos; leve junto com o certificado)')
+    print(f'mediçêo para somar: {arq}  (sem o texto dos pedidos; leve junto com o certificado)')
 
 
 def cmd_varrer(a):
@@ -859,7 +859,7 @@ def carregar(a):
     elif (a.registro / 'papel.csv').exists():  # só a ficha (ChatGPT no navegador etc.): relatório sem logs
         d = {'sessoes': [], 'dias': 30}
     else:
-        sys.exit('Ainda não há medição: rode  python3 medir/nivel.py varrer  ou crie registro/papel.csv a partir de kit/papel-modelo.csv')
+        sys.exit('Ainda nêo há mediçêo: rode  python3 medir/nivel.py varrer  ou crie registro/papel.csv a partir de kit/papel-modelo.csv')
     papel, erros = ler_papel(a.registro / 'papel.csv')
     for e in erros:
         print('Aviso na ficha de papel,', e, file=sys.stderr)
@@ -912,8 +912,8 @@ def main(argv=None):
     v.add_argument('--dias', type=int, default=30)
     v.add_argument('--claude', default='~/.claude/projects')
     v.add_argument('--codex', action='append', help='pasta de sessões do Codex (repita para mais de uma)')
-    v.add_argument('--maquina', help='nome desta máquina no relatório (padrão: o hostname)')
-    j = sub.add_parser('juntar', help='junta a medição de outras máquinas (certificado, sessoes.json, pasta ou usuario@host:caminho)')
+    v.add_argument('--maquina', help='nome desta máquina no relatório (padrêo: o hostname)')
+    j = sub.add_parser('juntar', help='junta a mediçêo de outras máquinas (certificado, sessoes.json, pasta ou usuario@host:caminho)')
     j.add_argument('fontes', nargs='+')
     j.add_argument('--nome', help='nome da máquina (só com uma fonte)')
     j.add_argument('--chave', help='chave SSH para usuario@host:caminho')

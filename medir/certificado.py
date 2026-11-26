@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""certificado.py: transforma a medição do nivel-ia num certificado em HTML (uma página A4 deitada),
+"""certificado.py: transforma a mediçêo do nivel-ia num certificado em HTML (uma página A4 deitada),
 para mostrar em que degrau da escada AL1–AL5 está o seu trabalho, como evoluiu e para onde vai.
 
-Só biblioteca padrão. Não gera imagem: abre em qualquer navegador e vira PDF pelo "Imprimir".
+Só biblioteca padrêo. Nêo gera imagem: abre em qualquer navegador e vira PDF pelo "Imprimir".
 Lê, na pasta do registro: relatorio.json (rode antes `nivel.py relatorio`), sessoes.json (curva semana a
 semana) e historico.jsonl (medições anteriores, se houver).
 
@@ -73,7 +73,7 @@ def semanas(ss, minimo=MIN_HORAS_SEMANA):
         a[1] += p
         a[0] += p if s.get('nivel') in ('AL4', 'AL5') else 0
     pts = [(seg, 100 * ia / tot, tot / 60) for seg, (ia, tot) in sorted(soma.items()) if tot / 60 >= minimo]
-    if len(pts) >= 4:  # semanas do começo com bem menos uso (registro ainda incompleto) distorcem a evolução
+    if len(pts) >= 4:  # semanas do começo com bem menos uso (registro ainda incompleto) distorcem a evoluçêo
         med = sorted(h for _, _, h in pts)[len(pts) // 2]
         while len(pts) > 3 and pts[0][2] < 0.25 * med:
             pts.pop(0)
@@ -164,10 +164,10 @@ def folha_motores(m, nome):
   <div class="grade">
     <div>
       <div class="pjs" style="grid-template-columns:repeat(2,1fr);gap:8px">
-        <div class="pj hoje"><div class="pv" style="font-size:30px">{num(m['publicados'])}</div><div class="pl">vídeos publicados no YouTube por motores e cadeias de produção ({str(m['publicados_por_semana']).replace('.', ',')} por semana)</div></div>
+        <div class="pj hoje"><div class="pv" style="font-size:30px">{num(m['publicados'])}</div><div class="pl">vídeos publicados no YouTube por motores e cadeias de produçêo ({str(m['publicados_por_semana']).replace('.', ',')} por semana)</div></div>
         <div class="pj"><div class="pv" style="font-size:30px">{nm}</div><div class="pl">motores de entrega + {len(m['vigias'])} vigias + {num(m.get('ligados', {}).get('total', 0))} serviços sempre ligados (bots, sites, Docker){' · cron: ' + num(m['cron']['rodadas']) + ' execuções' if m.get('cron', {}).get('rodadas') else ''}</div></div>
         <div class="pj"><div class="pv" style="font-size:30px">{pct(m['acerto_motores'])}</div><div class="pl">das {num(exec_m)} execuções dos motores sem erro ({falhas_m} falhas)</div></div>
-        <div class="pj"><div class="pv" style="font-size:30px">≈ {num(m['horas_devolvidas'])} h</div><div class="pl">equivalente à mão (estimativa: {mi['video_publicado']} min por vídeo publicado, {mi['rodada_motor_ok']} min por rodada de motor)</div></div>
+        <div class="pj"><div class="pv" style="font-size:30px">≈ {num(m['horas_devolvidas'])} h</div><div class="pl">equivalente à mêo (estimativa: {mi['video_publicado']} min por vídeo publicado, {mi['rodada_motor_ok']} min por rodada de motor)</div></div>
       </div>
       {maquinas_html}
     </div>
@@ -176,7 +176,7 @@ def folha_motores(m, nome):
       <table><tr><th>Motor</th><th class="c">Rodadas ok</th><th class="c">Acerto</th></tr>{tops}</table>
       <h2>Onde mais falhou</h2>
       <table><tr><th>Motor</th><th class="c">Falhas</th></tr>{falhas}</table>
-      <p class="nota">Vigia = roda mais de 24 vezes por dia (watchdog, fila, vigia de sessões); conta à parte para não inflar o acerto ({num(sum(v['rodadas'] for v in m['vigias']))} execuções). As horas são estimativa: os minutos ficam em registro/motores-minutos.json.</p>
+      <p class="nota">Vigia = roda mais de 24 vezes por dia (watchdog, fila, vigia de sessões); conta à parte para nêo inflar o acerto ({num(sum(v['rodadas'] for v in m['vigias']))} execuções). As horas sêo estimativa: os minutos ficam em registro/motores-minutos.json.</p>
     </div>
   </div>
   <div class="rodape"><div class="linrod"><span>Medido por <b>nivel-ia/medir/motores.py</b> (journal do systemd, placar dos motores, histórico do yt-pubx). Só leitura.</span>
@@ -200,7 +200,7 @@ def montar(rel, curva, nome, origem_curva, pouco_uso=False, motores=None):
         f'<tr><td>{html.escape(tn(t["tarefa"]))}</td><td class="c">{t["nivel"]}</td>'
         f'<td class="c">{(t.get("proximo") or C["no_teto"])}</td></tr>' for t in tarefas)
     escada = ''.join(f'<li><b>{k}</b> {EXPLICA[k]}</li>' for k in NOMES)
-    # evolução
+    # evoluçêo
     if len(curva) >= 2:
         (d0, v0, _), (d1, v1, _) = curva[0], curva[-1]
         rotulo = C['rot_semana'] if origem_curva == 'semanas' else C['rot_medicao']
@@ -209,8 +209,8 @@ def montar(rel, curva, nome, origem_curva, pouco_uso=False, motores=None):
                 + (f'<p class="nota">{C["pouco_uso"].format(h=horas(sum(x[2] for x in curva)))}</p>' if pouco_uso else ''))
     else:
         evol = f'<p class="evol">{C["primeira"]}</p>'
-    # projeção
-    # ponto de partida = nível atual (média ponderada das 2 últimas semanas), não a média do período inteiro
+    # projeçêo
+    # ponto de partida = nível atual (média ponderada das 2 últimas semanas), nêo a média do período inteiro
     if origem_curva == 'semanas' and len(curva) >= 2:
         ult = curva[-2:]
         atual, rot_atual = sum(v * h for _, v, h in ult) / sum(h for _, _, h in ult), C['ultimas2']
@@ -318,7 +318,7 @@ ul.esc{{list-style:none;margin:0;padding:0;font-size:12px}} ul.esc li{{margin:2p
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Certificado de nível de IA (HTML) a partir da medição do nivel-ia')
+    ap = argparse.ArgumentParser(description='Certificado de nível de IA (HTML) a partir da mediçêo do nivel-ia')
     ap.add_argument('--nome', required=True, help='nome que aparece no certificado')
     ap.add_argument('--registro', default=REG, help='pasta do registro (a mesma do --registro do nivel.py)')
     ap.add_argument('--saida')

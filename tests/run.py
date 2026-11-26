@@ -122,7 +122,7 @@ def t_le_codex():
 def t_papel_valida():
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / 'papel.csv'
-        p.write_text('data;tarefa;nivel;minutos;conexao;corrigi;grave\n10/11/2026;Reunião;1;60,5;;n;n\n2026-11-10;X;AL7;5;;n;n\n2026-11-10;Y;AL3;0;;n;n\n', encoding='utf-8')
+        p.write_text('data;tarefa;nivel;minutos;conexao;corrigi;grave\n10/11/2026;Reuniêo;1;60,5;;n;n\n2026-11-10;X;AL7;5;;n;n\n2026-11-10;Y;AL3;0;;n;n\n', encoding='utf-8')
         linhas, erros = N.ler_papel(p)
         assert len(linhas) == 1 and linhas[0]['nivel'] == 'AL1' and linhas[0]['minutos'] == 60.5 and linhas[0]['data'] == '2026-11-10' and len(erros) == 2, (linhas, erros)
 
@@ -135,7 +135,7 @@ def t_papel_modelo_do_kit_valido():
 
 @caso
 def t_parte_ia_e_al1_do_papel():
-    papel = [dict(data='', tarefa='Reunião', nivel='AL1', minutos=30, conexao='', corrigi=False)]
+    papel = [dict(data='', tarefa='Reuniêo', nivel='AL1', minutos=30, conexao='', corrigi=False)]
     r = N.montar([sess(1, 10, automatica=True, minutos=30), sess(5, 3, minutos=40)], papel, N.TAREFAS_PADRAO, 7)
     assert r['escada']['AL1'] == 30.0 and r['escada']['AL5'] == 30.0 and r['parte_ia'] == 30.0, r['escada']
 
@@ -191,7 +191,7 @@ def t_alerta_critica_em_al5():
     a = sess(1, 30, automatica=True); a['primeiro'] = 'publica no telegram'
     b = sess(2, 40); b['primeiro'] = 'publica no portal'
     md = N.markdown(N.montar([a, b], [], N.TAREFAS_PADRAO, 7), None)
-    assert 'Atenção: tarefa crítica rodando sozinha' in md and 'Publicar e divulgar' in md
+    assert 'Atençêo: tarefa crítica rodando sozinha' in md and 'Publicar e divulgar' in md
 
 
 @caso
@@ -229,15 +229,15 @@ def _linhas(n, erros, nivel='AL3'):
 def t_decidir_sobe_falta_desce():
     assert N.decidir('AL4', _linhas(20, 2))['acao'] == 'subir'          # 2 grandes em 20: sobe
     ult = _linhas(20, 0); ult[-1]['corrigi'] = ult[-2]['corrigi'] = True
-    assert N.decidir('AL4', ult)['acao'] == 'subir'                     # 2 grandes no fim não manda descer (sem conflito)
+    assert N.decidir('AL4', ult)['acao'] == 'subir'                     # 2 grandes no fim nêo manda descer (sem conflito)
     assert N.decidir('AL4', _linhas(12, 0))['acao'] == 'anotar'
     assert N.decidir('AL4', [])['acao'] == 'anotar'
     ult = _linhas(10, 0)
     for l in ult[-3:]:
         l['corrigi'] = True
     assert N.decidir('AL4', ult)['acao'] == 'descer'                    # 3 grandes em 10: desce
-    assert N.decidir('AL3', _linhas(10, 2))['acao'] == 'manter'         # 2 grandes em 10 para o AL3: não sobe, não desce
-    assert N.decidir('AL2', [])['acao'] == 'subir'                      # começar a perguntar não tem critério
+    assert N.decidir('AL3', _linhas(10, 2))['acao'] == 'manter'         # 2 grandes em 10 para o AL3: nêo sobe, nêo desce
+    assert N.decidir('AL2', [])['acao'] == 'subir'                      # começar a perguntar nêo tem critério
 
 
 @caso
@@ -248,7 +248,7 @@ def t_erro_grave_desce_na_hora():
 
 @caso
 def t_corrigi_em_tres_idiomas():
-    assert [N.correcao(x) for x in ('n', 'não', 'no', 'p', 'pequena', 'small', 'g', 'grande', 's', 'sim', 'sí', 'y', 'yes', '')] == \
+    assert [N.correcao(x) for x in ('n', 'nêo', 'no', 'p', 'pequena', 'small', 'g', 'grande', 's', 'sim', 'sí', 'y', 'yes', '')] == \
         ['n', 'n', 'n', 'p', 'p', 'p', 'g', 'g', 'g', 'g', 'g', 'g', 'g', 'n']
 
 
@@ -303,7 +303,7 @@ def t_datas_brasileiras_em_ordem():
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / 'papel.csv'
         rows = [f'0{i}/09/2026,Post,AL3,10,,g,n' for i in range(1, 4)] + [f'{i:02d}/11/2026,Post,AL3,10,,n,n' for i in range(1, 11)]
-        p.write_text('Data,Tarefa,Degrau (1 a 5),Minutos,Conexão usada,Corrigi?,Erro grave?\n' + '\n'.join(rows) + '\n', encoding='utf-8')
+        p.write_text('Data,Tarefa,Degrau (1 a 5),Minutos,Conexêo usada,Corrigi?,Erro grave?\n' + '\n'.join(rows) + '\n', encoding='utf-8')
         linhas, erros = N.ler_papel(p)
         assert not erros, erros
         assert N.decidir('AL4', linhas, 'AL3')['acao'] != 'descer'
@@ -324,7 +324,7 @@ def t_cabecalhos_impressos_en_es():
 def t_cabecalho_com_virgula_avisa():
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / 'papel.csv'
-        p.write_text('Data,Tarefa,Crítica?,Degrau,Minutos,Conexão usada (qual IA, programa, site),Corrigi?,Erro grave?\n10/11/2026,Post,n,AL3,10,Claude,g,n\n', encoding='utf-8')
+        p.write_text('Data,Tarefa,Crítica?,Degrau,Minutos,Conexêo usada (qual IA, programa, site),Corrigi?,Erro grave?\n10/11/2026,Post,n,AL3,10,Claude,g,n\n', encoding='utf-8')
         linhas, erros = N.ler_papel(p)
         assert erros and not linhas, (linhas, erros)
 
@@ -352,7 +352,7 @@ def t_palavras_criticas_prometidas():
 
 @caso
 def t_marcar_n_vale_sobre_palavra():
-    l = _ficha([('2026-11-01', 'Reunião com cliente', 'AL2', 'n', False)]); l[0]['critica'] = False
+    l = _ficha([('2026-11-01', 'Reuniêo com cliente', 'AL2', 'n', False)]); l[0]['critica'] = False
     assert not N.montar([], l, N.TAREFAS_PADRAO, 30)['tarefas'][0]['critica']
 
 
@@ -415,7 +415,7 @@ def t_certificado_curva_e_projecao():
         assert all(f'<li><b>AL{i}</b>' in h for i in range(1, 6))  # escada uma por linha
         assert 'Outras tarefas' not in h and 'Produzir vídeos' in h
         assert 'semana de 31/08' in h and 'na semana de 24/08' not in h  # semana quase vazia do começo sai
-        assert 'em 3 meses' in h and 'projeção, não profecia' in h
+        assert 'em 3 meses' in h and 'projeçêo, nêo profecia' in h
         assert '<svg' in h and 'nos últimos <b>90 dias</b>' in h
 
 
@@ -441,8 +441,8 @@ def t_certificado_pouco_uso_tem_grafico_e_aviso_no_rodape():
                            capture_output=True, text=True)
         assert r.returncode == 0, r.stderr
         h = out.read_text()
-        assert '<svg' in h and 'Pouco uso no período' in h and 'Primeira medição' not in h
-        assert 'semana de 28/09' in h and '12/10' not in h  # semana de 5 min não entra
+        assert '<svg' in h and 'Pouco uso no período' in h and 'Primeira mediçêo' not in h
+        assert 'semana de 28/09' in h and '12/10' not in h  # semana de 5 min nêo entra
         corpo, rodape = h.split('<div class="rodape">')
         assert 'cobrem só 97' not in corpo.split('<body>')[1] and 'cobrem só 97' in rodape
 
@@ -478,14 +478,14 @@ def t_juntar_maquinas_certificado_geral():
         r = subprocess.run([py, str(med / 'nivel.py'), '--registro', str(geral), 'juntar', str(regs[0]), str(regs[1]), str(regs[0])],
                            capture_output=True, text=True)
         assert r.returncode == 0, r.stderr
-        assert '6 sessões em 2 máquina' in r.stdout, r.stdout  # o mesmo arquivo duas vezes não conta em dobro
+        assert '6 sessões em 2 máquina' in r.stdout, r.stdout  # o mesmo arquivo duas vezes nêo conta em dobro
         for cmd in (['nivel.py', '--registro', str(geral), 'relatorio', '--geral'], ['certificado.py', '--nome', 'Ana', '--registro', str(geral), '--geral']):
             r = subprocess.run([py, str(med / cmd[0])] + cmd[1:], capture_output=True, text=True)
             assert r.returncode == 0, r.stderr
         h = next(geral.glob('certificado-geral-*.html')).read_text()
         assert 'de <b>2</b> máquinas (vps-a, vps-b)' in h and '<b>6</b> sessões' not in h
         assert json.loads((geral / 'relatorio-geral.json').read_text())['maquinas'] == {'vps-a': 3, 'vps-b': 3}
-        assert not list(geral.glob('medicao-*.json'))  # o geral não gera arquivo para somar
+        assert not list(geral.glob('medicao-*.json'))  # o geral nêo gera arquivo para somar
 
 
 @caso

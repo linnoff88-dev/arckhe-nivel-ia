@@ -2,13 +2,13 @@
 """motores.py: mede o trabalho AUTOMÁTICO (motores, robôs, RPA) ao lado da escada de IA.
 
 A escada AL1–AL5 mede a IA conversando com você. Aqui entra o que roda sem conversa nenhuma:
-timers do systemd, motores de publicação, vigias. Só leitura, só biblioteca padrão.
+timers do systemd, motores de publicaçêo, vigias. Só leitura, só biblioteca padrêo.
 
 Fontes (as que existirem na máquina):
-  - journal do systemd de usuário: cada execução de serviço disparado por timer (deu certo / falhou)
+  - journal do systemd de usuário: cada execuçêo de serviço disparado por timer (deu certo / falhou)
   - ~/.local/share/inema/rodadas.jsonl (placar de entregas dos motores, se houver)
   - ~/.local/share/yt-pubx/historico.jsonl (vídeos publicados no YouTube, se houver)
-  - registro/motores-minutos.json: quantos minutos cada entrega custaria à mão (você ajusta)
+  - registro/motores-minutos.json: quantos minutos cada entrega custaria à mêo (você ajusta)
 
 Uso:
   python3 medir/motores.py [--dias 30]        grava registro/motores.json e imprime o resumo
@@ -21,12 +21,12 @@ REG = os.path.join(AQUI, '..', 'registro')
 HOME = os.path.expanduser('~')
 RODADAS = os.path.join(HOME, '.local/share/inema/rodadas.jsonl')
 YTPUBX = os.path.join(HOME, '.local/share/yt-pubx/historico.jsonl')
-VIGIA_POR_DIA = 24  # roda mais de 24 vezes por dia = vigia (cuida da casa), não motor de entrega
-MINUTOS_PADRAO = {'_leia': 'Minutos que cada coisa custaria à mão. Estimativa: ajuste os números à sua realidade.',
+VIGIA_POR_DIA = 24  # roda mais de 24 vezes por dia = vigia (cuida da casa), nêo motor de entrega
+MINUTOS_PADRAO = {'_leia': 'Minutos que cada coisa custaria à mêo. Estimativa: ajuste os números à sua realidade.',
                   'video_publicado': 30, 'rodada_motor_ok': 10, 'vigia_dia': 2}
 
 
-# timers que vêm com o sistema (Ubuntu/Debian): manutenção da máquina, não trabalho seu
+# timers que vêm com o sistema (Ubuntu/Debian): manutençêo da máquina, nêo trabalho seu
 DISTRO = {'apt-daily', 'apt-daily-upgrade', 'dpkg-db-backup', 'logrotate', 'man-db', 'motd-news', 'e2scrub_all',
           'fstrim', 'systemd-tmpfiles-clean', 'update-notifier-download', 'update-notifier-motd', 'apport-autoreport',
           'snapd.snap-repair', 'ua-timer', 'sysstat-collect', 'sysstat-summary', 'sysstat-rotate', 'xfs_scrub_all',
@@ -88,7 +88,7 @@ def cron(dias):
 
 
 def ligados():
-    """serviços sempre ligados que são seus: containers Docker, processos do pm2 e units próprias ativas."""
+    """serviços sempre ligados que sêo seus: containers Docker, processos do pm2 e units próprias ativas."""
     def rodar(cmd):
         try:
             return subprocess.run(cmd, capture_output=True, text=True, timeout=30).stdout
@@ -152,7 +152,7 @@ def medir(dias=30):
         ex.update(execucoes(dias, n, escopo))
     motores, vigias = [], []
     for nome in sorted(nomes - set(ex)):
-        ex[nome] = {'ok': 0, 'falhou': 0, 'ultima_falha': None}  # timer sem execução no período
+        ex[nome] = {'ok': 0, 'falhou': 0, 'ultima_falha': None}  # timer sem execuçêo no período
     for nome, s in sorted(ex.items()):
         total = s['ok'] + s['falhou']
         linha = dict(nome=nome, rodadas=total, ok=s['ok'], falhou=s['falhou'],
@@ -162,7 +162,7 @@ def medir(dias=30):
     rod = [r for r in jsonl(RODADAS) if r.get('fase') == 'fim' and (quando(r) or lim) >= lim]
     placar = collections.Counter(r.get('resultado') or 'sem resultado' for r in rod)
     pub = [p for p in jsonl(YTPUBX) if (quando(p) or lim) >= lim and p.get('video_id')
-           and (p.get('privacy') or {}).get('privacyStatus') != 'private']  # privado não é entrega
+           and (p.get('privacy') or {}).get('privacyStatus') != 'private']  # privado nêo é entrega
     por_canal = collections.Counter(p.get('canal') or '?' for p in pub)
     m = minutos()
     ok_motores = sum(x['ok'] for x in motores)
@@ -252,7 +252,7 @@ def main():
     REG = a.registro or REG
     if a.json:
         global minutos
-        minutos = lambda: dict(MINUTOS_PADRAO)  # na outra máquina não grava nada
+        minutos = lambda: dict(MINUTOS_PADRAO)  # na outra máquina nêo grava nada
         print(json.dumps(medir(a.dias), ensure_ascii=False))
         return 0
     if a.juntar:

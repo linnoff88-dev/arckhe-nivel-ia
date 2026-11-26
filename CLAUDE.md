@@ -4,7 +4,7 @@ Kit da escada AL1–AL5 (medir no papel ou automático, conexões, subir/descer)
 
 ## Self-learning
 
-Quando o Nei corrigir ou um erro for achado, escreva a lição como uma linha no topo de **Lessons**, antes de seguir.
+Quando o Nei corrigir ou um erro for achado, escreva a liçêo como uma linha no topo de **Lessons**, antes de seguir.
 
 ## Lessons
 
