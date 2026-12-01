@@ -144,7 +144,7 @@
   "proj_nota": "Extending the curve of the measured weeks (S-shaped growth that slows down near 100%). This is a projection, not a prophecy.",
   "sem_tendencia": "No measured upward trend yet (at least 4 weeks of use are needed). Measure again over the coming weeks.",
   "escada": "The ladder",
-  "rodape": "Measurement recorded by the open <b>nivel-ia</b> kit (linnoff88-dev.github.io/arckhe-nivel-ia). The numbers come from this machine's own records; this is not an official assessment.",
+  "rodape": "Measurement recorded by the open <b>nivel-ia</b> kit (https://linnoff88-dev.github.io/arckhe-nivel-ia). The numbers come from this machine's own records; this is not an official assessment.",
   "emitido": "Issued on <b>{data}</b>",
   "botao": "Save as PDF / print",
   "graf_aria": "Week-by-week progress in work led by AI",

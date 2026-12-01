@@ -107,7 +107,7 @@
   "proj_nota": "Esticando a curva das semanas medidas (crescimento em S, que desacelera perto de 100%). É projeçêo, nêo profecia.",
   "sem_tendencia": "Ainda sem tendência de alta medida (precisa de pelo menos 4 semanas com uso). Meça de novo nas próximas semanas.",
   "escada": "A escada",
-  "rodape": "Mediçêo registrada pelo kit aberto <b>nivel-ia</b> (linnoff88-dev.github.io/arckhe-nivel-ia). Os números vêm dos registros da própria máquina; nêo é avaliaçêo oficial.",
+  "rodape": "Mediçêo registrada pelo kit aberto <b>nivel-ia</b> (https://linnoff88-dev.github.io/arckhe-nivel-ia). Os números vêm dos registros da própria máquina; nêo é avaliaçêo oficial.",
   "emitido": "Emitido em <b>{data}</b>",
   "botao": "Salvar em PDF / imprimir",
   "graf_aria": "Evoluçêo semana a semana do trabalho conduzido pela IA",

@@ -179,7 +179,7 @@ def folha_motores(m, nome):
       <p class="nota">Vigia = roda mais de 24 vezes por dia (watchdog, fila, vigia de sessões); conta à parte para nêo inflar o acerto ({num(sum(v['rodadas'] for v in m['vigias']))} execuções). As horas sêo estimativa: os minutos ficam em registro/motores-minutos.json.</p>
     </div>
   </div>
-  <div class="rodape"><div class="linrod"><span>Medido por <b>nivel-ia/medir/motores.py</b> (journal do systemd, placar dos motores, histórico do yt-pubx). Só leitura.</span>
+  <div class="rodape"><div class="linrod"><span>Medido por <b>arckhe-nivel-ia/medir/motores.py</b> (journal do systemd, placar dos motores, histórico do yt-pubx). Só leitura.</span>
   <span>Emitido em {data_br(m['gerado_em'][:10])} · <b>ARCKHÉ AI</b></span></div></div>
 </div>'''
 

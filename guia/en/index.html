@@ -327,10 +327,10 @@
 <h3 style="margin-top:1.6em">Where the files are saved</h3>
   <table class="t">
     <tr><th>File</th><th>What it is</th></tr>
-    <tr><td><code>nivel-ia/registro/certificado-AAAA-MM-DD-en.html</code></td><td>The certificate. Open it in your browser and use the "Save as PDF" button.</td></tr>
-    <tr><td><code>nivel-ia/registro/relatorio.md</code></td><td>The full report: ladder, tasks, next step, who can advance, connections.</td></tr>
-    <tr><td><code>nivel-ia/registro/relatorio.json</code></td><td>The same numbers in data format (the certificate reads them from here).</td></tr>
-    <tr><td><code>nivel-ia/registro/sessoes.json</code></td><td>The session-by-session measurement (stored only on your machine, outside git).</td></tr>
+    <tr><td><code>arckhe-nivel-ia/registro/certificado-AAAA-MM-DD-en.html</code></td><td>The certificate. Open it in your browser and use the "Save as PDF" button.</td></tr>
+    <tr><td><code>arckhe-nivel-ia/registro/relatorio.md</code></td><td>The full report: ladder, tasks, next step, who can advance, connections.</td></tr>
+    <tr><td><code>arckhe-nivel-ia/registro/relatorio.json</code></td><td>The same numbers in data format (the certificate reads them from here).</td></tr>
+    <tr><td><code>arckhe-nivel-ia/registro/sessoes.json</code></td><td>The session-by-session measurement (stored only on your machine, outside git).</td></tr>
   </table>
   <p class="mut">Prefer to do it yourself, one command at a time? <a href="#passo-certificado">Certificate step by step ↓</a></p>
 </div></section>
@@ -362,7 +362,7 @@
     <tr><td>5 to 14 actions per message from you</td><td>AL3</td></tr>
     <tr><td>Fewer than 5 actions per message from you (includes a standalone question)</td><td>AL2</td></tr>
     <tr><td>What you do without AI</td><td>AL1 (sheet only)</td></tr>
-      <tr><td><code>nivel-ia/registro/medicao-&lt;máquina&gt;-AAAA-MM-DD.json</code></td><td>The file to combine with other machines. It is created next to the certificate, without the text of your prompts.</td></tr>
+      <tr><td><code>arckhe-nivel-ia/registro/medicao-&lt;máquina&gt;-AAAA-MM-DD.json</code></td><td>The file to combine with other machines. It is created next to the certificate, without the text of your prompts.</td></tr>
 </table>
   <p class="sub" style="margin-top:12px">The thresholds are at the top of <code>medir/nivel.py</code> (<code>LIMITE_AL4</code>, <code>LIMITE_AL3</code>). Tasks are inferred from words in the first request of each session; to use your own, copy <code>medir/tarefas.exemplo.json</code> to <code>medir/tarefas.json</code> and edit it (each line: task name, whether it is critical, identifying words). Moving up and down is checked against the sheet: up to 1 big fix in the last 10 times to reach AL3, up to 2 in 20 for AL4, up to 2 in 50 and no serious errors for AL5; 1 serious error or 3 big fixes in the last 10 times = move down. Folders and files used are recorded only on the sheet: the program records programs, sites, services, helpers, and skills.</p>
 </div></section>
@@ -371,7 +371,7 @@
   <h2>Prerequisites</h2>
   <div class="grid g3">
     <div class="card"><h3>Terminal + Python 3.9+</h3><p>Type the commands below in the Terminal (on Mac: Applications › Utilities › Terminal; on Linux: Ctrl+Alt+T). Python uses only the standard library, nothing to install. On Windows, use WSL (Linux inside Windows).</p><pre><span class="k">python3</span> --version</pre></div>
-    <div class="card"><h3>git (or the ZIP)</h3><p>To download the kit. Without git, download the ZIP: <a href="https://github.com/linnoff88-dev/nivel-ia/archive/refs/heads/main.zip">nivel-ia-main.zip</a>, extract it, and open the Terminal inside the folder.</p></div>
+    <div class="card"><h3>git (or the ZIP)</h3><p>To download the kit. Without git, download the ZIP: <a href="https://github.com/linnoff88-dev/arckhe-nivel-ia/archive/refs/heads/main.zip">nivel-ia-main.zip</a>, extract it, and open the Terminal inside the folder.</p></div>
     <div class="card"><h3>Claude Code or Codex</h3><p>The meter reads <code>~/.claude/projects</code> and <code>~/.codex*/sessions</code>. Without them, use only the sheet: skip steps 2 and 4, do step 5, and run step 3; the report will include only the sheet.</p></div>
     <div class="card"><h3>systemd (optional)</h3><p>The Linux scheduler, to run automatically every day at 06:20.</p></div>
   </div>
@@ -401,7 +401,7 @@
     <div class="step" id="passo-maquinas"><div class="b">8</div><div><h3>Combine your machines (optional)</h3><p>On each machine, step 7 saves the file <code>medicao-&lt;máquina&gt;-AAAA-MM-DD.json</code> next to the certificate. On one machine, combine the files (or provide the direct path to each machine) and generate the report and overall certificate. <code>nivel.py maquinas</code> lists what was combined; <code>--tirar NOME</code> removes a machine. The name of each machine is its hostname, or what you specify with <code>varrer --maquina "Notebook"</code>.</p>
 <pre><span class="k">python3</span> medir/nivel.py juntar medicao-notebook-*.json medicao-pc-*.json
 <span class="c"># or directly by path:</span>
-<span class="k">python3</span> medir/nivel.py juntar usuario@host:/caminho/nivel-ia/registro
+<span class="k">python3</span> medir/nivel.py juntar usuario@host:/caminho/arckhe-nivel-ia/registro
 <span class="k">python3</span> medir/nivel.py relatorio --geral
 <span class="k">python3</span> medir/certificado.py --nome <span class="s">"Seu Nome"</span> --geral   <span class="c"># registro/certificado-geral-AAAA-MM-DD.html</span></pre></div></div>
 <div class="step"><div class="b">9</div><div><h3>Decide once a week</h3><p>Choose ONE task to move up a rung using the criterion above, and move down the one with a serious mistake. Kit tests: <code>python3 tests/run.py</code> (50 tests with fake records). Start with the 1st task in "Your plan to move up".</p></div></div>
@@ -411,7 +411,7 @@
   <span class="chip">Certificate · step by step</span>
   <h2>From scratch to a PDF certificate</h2>
   <p class="sub">You need Linux or Mac (on Windows, use WSL), Python 3.9 or newer (<code>python3 --version</code>), and you must have used Claude Code or Codex on this machine, because the certificate is generated from their logs. If you only use ChatGPT in a browser, use the paper form.</p>
-  <div class="step"><div class="b">1</div><div><h3>Download the kit</h3><p>Without git: download the ZIP (https://github.com/linnoff88-dev/nivel-ia/archive/refs/heads/main.zip), extract it, and enter the folder.</p>
+  <div class="step"><div class="b">1</div><div><h3>Download the kit</h3><p>Without git: download the ZIP (https://github.com/linnoff88-dev/arckhe-nivel-ia/archive/refs/heads/main.zip), extract it, and enter the folder.</p>
 <pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/nivel-ia</span>
 <span class="k">cd</span> nivel-ia</pre></div></div>
   <div class="step"><div class="b">2</div><div><h3>Measure the last 30 days</h3><p>Reads the Claude Code and Codex logs on this machine. Nothing leaves your computer.</p>

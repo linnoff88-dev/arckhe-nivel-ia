@@ -1,8 +1,8 @@
 ï»¿# nivel-ia: em que degrau a IA estêÂ¡ no seu trabalho?
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 
@@ -79,7 +79,7 @@ PerêÂ­odo maior (ex.: 90 dias), sem mexer no registro diêÂ¡rio: `pytho
 
 ## Requisitos
 
-Terminal, Python 3.9 ou mais novo (sêÂ³ biblioteca padrêÂ£o, sem instalar nada) e git para baixar (ou baixe o ZIP: https://github.com/linnoff88-dev/nivel-ia/archive/refs/heads/main.zip). Linux ou macOS (no Windows, use o WSL). O timer usa systemd (Linux). Sem rede, sem API: nada sai da sua mêÂ¡quina.
+Terminal, Python 3.9 ou mais novo (sêÂ³ biblioteca padrêÂ£o, sem instalar nada) e git para baixar (ou baixe o ZIP: https://github.com/linnoff88-dev/arckhe-nivel-ia/archive/refs/heads/main.zip). Linux ou macOS (no Windows, use o WSL). O timer usa systemd (Linux). Sem rede, sem API: nada sai da sua mêÂ¡quina.
 
 ## O que a mediêÂ§êÂ£o automêÂ¡tica vêÂª e nêÂ£o vêÂª
 
@@ -110,6 +110,6 @@ LicenêÂ§a MIT êÂ· kit aberto e gratuito êÂ· [ARCKHÉ AI](https://
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>

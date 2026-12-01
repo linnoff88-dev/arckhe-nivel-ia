@@ -327,10 +327,10 @@
 <h3 style="margin-top:1.6em">Dónde quedan los archivos</h3>
   <table class="t">
     <tr><th>Archivo</th><th>Qué es</th></tr>
-    <tr><td><code>nivel-ia/registro/certificado-AAAA-MM-DD-es.html</code></td><td>El certificado. Ábrelo en el navegador y usa el botón "Guardar como PDF".</td></tr>
-    <tr><td><code>nivel-ia/registro/relatorio.md</code></td><td>El informe completo: escala, tareas, próximo nivel, quién puede subir, conexiones.</td></tr>
-    <tr><td><code>nivel-ia/registro/relatorio.json</code></td><td>Los mismos números en formato de datos (el certificado los lee de aquí).</td></tr>
-    <tr><td><code>nivel-ia/registro/sessoes.json</code></td><td>La medición sesión por sesión (queda solo en tu máquina, fuera de git).</td></tr>
+    <tr><td><code>arckhe-nivel-ia/registro/certificado-AAAA-MM-DD-es.html</code></td><td>El certificado. Ábrelo en el navegador y usa el botón "Guardar como PDF".</td></tr>
+    <tr><td><code>arckhe-nivel-ia/registro/relatorio.md</code></td><td>El informe completo: escala, tareas, próximo nivel, quién puede subir, conexiones.</td></tr>
+    <tr><td><code>arckhe-nivel-ia/registro/relatorio.json</code></td><td>Los mismos números en formato de datos (el certificado los lee de aquí).</td></tr>
+    <tr><td><code>arckhe-nivel-ia/registro/sessoes.json</code></td><td>La medición sesión por sesión (queda solo en tu máquina, fuera de git).</td></tr>
   </table>
   <p class="mut">¿Prefieres hacerlo tú mismo, comando por comando? <a href="#passo-certificado">Paso a paso del certificado ↓</a></p>
 </div></section>
@@ -362,7 +362,7 @@
     <tr><td>De 5 a 14 acciones por mensaje tuyo</td><td>AL3</td></tr>
     <tr><td>Menos de 5 acciones por mensaje tuyo (incluye una pregunta aislada)</td><td>AL2</td></tr>
     <tr><td>Lo que haces sin IA</td><td>AL1 (solo en la hoja)</td></tr>
-      <tr><td><code>nivel-ia/registro/medicao-&lt;máquina&gt;-AAAA-MM-DD.json</code></td><td>El archivo para sumar con otras máquinas. Se genera junto al certificado, sin el texto de las solicitudes.</td></tr>
+      <tr><td><code>arckhe-nivel-ia/registro/medicao-&lt;máquina&gt;-AAAA-MM-DD.json</code></td><td>El archivo para sumar con otras máquinas. Se genera junto al certificado, sin el texto de las solicitudes.</td></tr>
 </table>
   <p class="sub" style="margin-top:12px">Los límites están al inicio de <code>medir/nivel.py</code> (<code>LIMITE_AL4</code>, <code>LIMITE_AL3</code>). Las tareas se identifican mediante palabras de la primera solicitud de cada sesión; para usar las tuyas, copia <code>medir/tarefas.exemplo.json</code> a <code>medir/tarefas.json</code> y edítalo (cada línea: nombre de la tarea, si es crítica y palabras que la identifican). La subida y la bajada se verifican con la hoja: hasta 1 corrección grande en las últimas 10 veces para llegar a AL3, hasta 2 en 20 para AL4, hasta 2 en 50 y ningún error grave para llegar a AL5; 1 error grave o 3 correcciones grandes en las últimas 10 = bajar. Las carpetas y los archivos usados quedan solo en la hoja: el programa registra programas, sitios, servicios, ayudantes y skills.</p>
 </div></section>
@@ -371,7 +371,7 @@
   <h2>Requisitos previos</h2>
   <div class="grid g3">
     <div class="card"><h3>Terminal + Python 3.9+</h3><p>Los comandos de abajo se escriben en la Terminal (en Mac: Aplicaciones › Utilidades › Terminal; en Linux: Ctrl+Alt+T). Python solo usa la biblioteca estándar; no hay que instalar nada. En Windows, usa WSL (Linux dentro de Windows).</p><pre><span class="k">python3</span> --version</pre></div>
-    <div class="card"><h3>git (o el ZIP)</h3><p>Para descargar el kit. Si no tienes git, descarga el ZIP: <a href="https://github.com/linnoff88-dev/nivel-ia/archive/refs/heads/main.zip">nivel-ia-main.zip</a>, descomprímelo y abre la Terminal dentro de la carpeta.</p></div>
+    <div class="card"><h3>git (o el ZIP)</h3><p>Para descargar el kit. Si no tienes git, descarga el ZIP: <a href="https://github.com/linnoff88-dev/arckhe-nivel-ia/archive/refs/heads/main.zip">nivel-ia-main.zip</a>, descomprímelo y abre la Terminal dentro de la carpeta.</p></div>
     <div class="card"><h3>Claude Code o Codex</h3><p>El medidor lee <code>~/.claude/projects</code> y <code>~/.codex*/sessions</code>. Si no los tienes, usa solo la hoja: omite los pasos 2 y 4, haz el paso 5 y ejecuta el paso 3; el informe se generará solo con la hoja.</p></div>
     <div class="card"><h3>systemd (opcional)</h3><p>El programador de Linux, para ejecutarse automáticamente todos los días a las 06:20.</p></div>
   </div>
@@ -401,7 +401,7 @@
     <div class="step" id="passo-maquinas"><div class="b">8</div><div><h3>Une tus máquinas (opcional)</h3><p>En cada máquina, el paso 7 guarda, junto al certificado, el archivo <code>medicao-&lt;máquina&gt;-AAAA-MM-DD.json</code>. En una sola máquina, une los archivos (o indica la ruta directa de cada máquina) y genera el informe y el certificado general. <code>nivel.py maquinas</code> muestra lo que se unió; <code>--tirar NOME</code> quita una máquina. El nombre de cada máquina es el hostname o el que indiques con <code>varrer --maquina "Notebook"</code>.</p>
 <pre><span class="k">python3</span> medir/nivel.py juntar medicao-notebook-*.json medicao-pc-*.json
 <span class="c"># o directamente con la ruta:</span>
-<span class="k">python3</span> medir/nivel.py juntar usuario@host:/caminho/nivel-ia/registro
+<span class="k">python3</span> medir/nivel.py juntar usuario@host:/caminho/arckhe-nivel-ia/registro
 <span class="k">python3</span> medir/nivel.py relatorio --geral
 <span class="k">python3</span> medir/certificado.py --nome <span class="s">"Seu Nome"</span> --geral   <span class="c"># registro/certificado-geral-AAAA-MM-DD.html</span></pre></div></div>
 <div class="step"><div class="b">9</div><div><h3>Decide una vez por semana</h3><p>Elige UNA tarea para subir un peldaño según el criterio anterior, y baja el nivel de la que tuvo un error grave. Pruebas del kit: <code>python3 tests/run.py</code> (50 pruebas con registros falsos). Empieza por la primera de "Tu plan para subir".</p></div></div>
@@ -411,7 +411,7 @@
   <span class="chip">Certificado · paso a paso</span>
   <h2>Del inicio al certificado en PDF</h2>
   <p class="sub">Necesitas Linux o Mac (en Windows, usa WSL), Python 3.9 o posterior (<code>python3 --version</code>) y haber usado Claude Code o Codex en esta máquina, porque el certificado se genera a partir de sus registros. Si solo usas ChatGPT en el navegador, usa la ficha de papel.</p>
-  <div class="step"><div class="b">1</div><div><h3>Descarga el kit</h3><p>Sin git: descarga el ZIP (https://github.com/linnoff88-dev/nivel-ia/archive/refs/heads/main.zip), descomprímelo y entra en la carpeta.</p>
+  <div class="step"><div class="b">1</div><div><h3>Descarga el kit</h3><p>Sin git: descarga el ZIP (https://github.com/linnoff88-dev/arckhe-nivel-ia/archive/refs/heads/main.zip), descomprímelo y entra en la carpeta.</p>
 <pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/nivel-ia</span>
 <span class="k">cd</span> nivel-ia</pre></div></div>
   <div class="step"><div class="b">2</div><div><h3>Mide los últimos 30 días</h3><p>Lee los registros de Claude Code y Codex de esta máquina. No sale nada de la computadora.</p>

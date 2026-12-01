@@ -72,7 +72,7 @@ Longer period (e.g., 90 days), without changing the daily log: `python3 medir/ni
 
 ## Requirements
 
-Terminal, Python 3.9 or newer (standard library only, nothing to install), and git to download it (or download the ZIP: https://github.com/linnoff88-dev/nivel-ia/archive/refs/heads/main.zip). Linux or macOS (on Windows, use WSL). The timer uses systemd (Linux). No network, no API: nothing leaves your machine.
+Terminal, Python 3.9 or newer (standard library only, nothing to install), and git to download it (or download the ZIP: https://github.com/linnoff88-dev/arckhe-nivel-ia/archive/refs/heads/main.zip). Linux or macOS (on Windows, use WSL). The timer uses systemd (Linux). No network, no API: nothing leaves your machine.
 
 ## What automatic measurement sees and doesn’t see
 

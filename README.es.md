@@ -72,7 +72,7 @@ Período más largo (p. ej., 90 días), sin modificar el registro diario: `pytho
 
 ## Requisitos
 
-Terminal, Python 3.9 o posterior (solo biblioteca estándar, sin instalar nada) y git para descargarlo (o descarga el ZIP: https://github.com/linnoff88-dev/nivel-ia/archive/refs/heads/main.zip). Linux o macOS (en Windows, usa WSL). El temporizador usa systemd (Linux). Sin red, sin API: nada sale de tu computadora.
+Terminal, Python 3.9 o posterior (solo biblioteca estándar, sin instalar nada) y git para descargarlo (o descarga el ZIP: https://github.com/linnoff88-dev/arckhe-nivel-ia/archive/refs/heads/main.zip). Linux o macOS (en Windows, usa WSL). El temporizador usa systemd (Linux). Sin red, sin API: nada sale de tu computadora.
 
 ## Qué ve y qué no ve la medición automática
 
