@@ -15,7 +15,7 @@ Repo `linnoff88-dev/nivel-ia`, autônomo: escada AL1–AL5 do vídeo do Nei, med
 - [ ] `python3 medir/nivel.py varrer --dias 30 && python3 medir/nivel.py relatorio` nos logs do Nei → parte AL4+AL5 entre 55% e 72% (FATOS: 64%) e lista de conexões com ≥ 20 itens
 - [ ] `grep -c "AL[0]" guia/index.html` → 0 ; `grep -o "AL[1-5]" guia/index.html | sort -u | wc -l` → 5
 - [ ] guia tem `id="subir"` com 4 degraus (AL1→2, 2→3, 3→4, 4→5) e um bloco "quando descer"
-- [ ] `curl -s -o /dev/null -w '%{http_code}' https://linnoff88-dev.github.io/arckhe-/guia/` (e /en/ /es/) → 200
+- [ ] `curl -s -o /dev/null -w '%{http_code}' https://linnoff88-dev.github.io/arckhe-nivel-ia/guia/` (e /en/ /es/) → 200
 
 **Regressêo / limite**
 - [ ] `git ls-files registro/` → só `.gitkeep` (nada pessoal no repo público)

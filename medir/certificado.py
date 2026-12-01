@@ -244,7 +244,7 @@ def montar(rel, curva, nome, origem_curva, pouco_uso=False, motores=None):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 @page{{size:A4 landscape;margin:0}}
-:root{{--tinta:#14141a;--mut:#5b5b66;--linha:#d9d3c2;--ouro:#FACC15;--ouro2:#a16207;--papel:#fbf8f1}}
+:root{{--tinta:#14141a;--mut:#5b5b66;--linha:#d9d3c2;--ouro:#FACC15;--ouro2:#AA85B1;--papel:#fbf8f1}}
 *{{box-sizing:border-box}}
 body{{margin:0;background:#e9e5da;font:14px/1.4 Inter,Arial,sans-serif;color:var(--tinta)}}
 .folha{{width:297mm;height:210mm;margin:16px auto;background:var(--papel);padding:12mm 15mm 0;position:relative;box-shadow:0 10px 40px #0002;overflow:hidden}}

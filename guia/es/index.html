@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nivel-ia: ¿en qué peldaño está la IA en tu trabajo? Escalera AL1–AL5</title>
 <meta name="description" content="Kit abierto y gratuito para medir, tarea por tarea, en qué peldaño de la escalera AL1 a AL5 está la IA en tu trabajo, en papel o automático, con todas las conexiones registradas y cómo subir de nivel.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-nivel-ia/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-nivel-ia/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-nivel-ia/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -50,7 +51,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:760px){nav .links a.sec{display:none}}
   @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
@@ -84,7 +85,7 @@
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
   .step>div,.card{min-width:0}
   p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -185,7 +186,7 @@
     <a class="sec" href="#tecnico">Kit (técnico)</a>
     <span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/nivel-ia" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-nivel-ia" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -198,17 +199,17 @@
       <p class="lead">Casi todo el mundo cree que usa mucho la IA, pero no sabe decir qué tareas ya hace sola y cuáles todavía pasan por sus manos. La <strong>Escalera AL1–AL5</strong> mide esto tarea por tarea, en papel o automáticamente, y muestra qué tarea puede subir de peldaño ahora, antes de que le delegues demasiado a una IA que todavía comete errores, o sigas haciendo a mano algo que ya hace bien.</p>
       <div class="cta">
         <a class="btn" href="#escada">Entender en 5 minutos</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/nivel-ia" target="_blank" rel="noopener">Ver en GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-nivel-ia" target="_blank" rel="noopener">Ver en GitHub</a>
       </div>
     </div>
-    <figure><img src="../assets/banner-es.jpg" alt="Banner de la Escalera de IA: en qué peldaño está la IA en cada una de tus tareas, de AL1 a AL5"></figure>
+    <figure><img src="../assets/../capa/capa.png" alt="Banner de la Escalera de IA: en qué peldaño está la IA en cada una de tus tareas, de AL1 a AL5"></figure>
   </div>
 </header>
 
 <section id="resumo" class="resumo"><div class="wrap">
   <span class="chip">En resumen</span>
   <p>Sin medir, no sabes qué sigues haciendo a mano, qué ya hace sola la IA ni qué puertas le abriste. Este kit te da una regla de cinco peldaños, desde AL1 (tú lo haces solo) hasta AL5 (la IA funciona sola), y dos formas de medir: una hoja de papel, que sirve para cualquier persona y cualquier IA, y un programa que lee los registros de Claude Code y Codex (asistentes de IA que trabajan dentro de tu computadora) y anota cada conexión utilizada. Si solo usas ChatGPT u otra IA en el navegador, basta con la hoja. Al final, sabrás en qué peldaño está cada tarea, cuál puede subir ahora y cuándo bajar. Para empezar, solo tienes que imprimir la hoja.</p>
-  <figure style="margin:26px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-es.jpg" alt="Lo que incluye el kit: la escalera AL1 a AL5, hoja de papel, medidor automático, todas las conexiones, cómo subir de nivel y cuándo bajar" style="display:block;width:100%;height:auto"></figure>
+  <figure style="margin:26px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/../capa/capa.png" alt="Lo que incluye el kit: la escalera AL1 a AL5, hoja de papel, medidor automático, todas las conexiones, cómo subir de nivel y cuándo bajar" style="display:block;width:100%;height:auto"></figure>
 </div></section>
 
 <section id="video"><div class="wrap">
@@ -263,7 +264,7 @@
   <h2>Cómo medir: en papel o automáticamente</h2>
   <p class="sub">Solo puedes subir lo que puedes ver. Sin registros, el peldaño es una suposición.</p>
   <div class="grid g3">
-    <div class="card"><h3>📝 En papel</h3><p>Una hoja para imprimir. Por cada tarea: fecha, tarea, si es crítica, peldaño (1 a 5), minutos, conexión utilizada (qué IA, programa, sitio web, carpeta), si hubo que corregir (n/p/g) y si hubo un error grave. Sirve para cualquier IA y es la única forma de contar AL1, que es lo que haces sin IA. <a href="https://linnoff88-dev.github.io/arckhe-/kit/ficha-papel.es.html" target="_blank" rel="noopener">Abrir la hoja para imprimir</a>.</p></div>
+    <div class="card"><h3>📝 En papel</h3><p>Una hoja para imprimir. Por cada tarea: fecha, tarea, si es crítica, peldaño (1 a 5), minutos, conexión utilizada (qué IA, programa, sitio web, carpeta), si hubo que corregir (n/p/g) y si hubo un error grave. Sirve para cualquier IA y es la única forma de contar AL1, que es lo que haces sin IA. <a href="https://linnoff88-dev.github.io/arckhe-nivel-ia/arckhe-/kit/ficha-papel.es.html" target="_blank" rel="noopener">Abrir la hoja para imprimir</a>.</p></div>
     <div class="card"><h3>🤖 Automáticamente</h3><p>Para quienes usan Claude Code o Codex (asistentes de IA que trabajan dentro de la computadora). Un programa lee sus registros, pone cada conversación en un peldaño y anota todas las conexiones utilizadas: programas, sitios web, servicios externos, ayudantes de IA y recetas listas para usar (skills), con la primera y la última vez que se usaron. Puede funcionar solo todos los días. <a href="#guia">Cómo usarlo ↓</a></p></div>
     <div class="card"><h3>🔗 Las mismas columnas</h3><p>El papel y el programa usan las mismas columnas. Empieza en papel hoy y, cuando quieras, pasa la hoja a una planilla: el informe combina ambas cosas, incluidas las conexiones que anotaste (ChatGPT, planilla, correo electrónico).</p></div>
   </div>
@@ -280,7 +281,7 @@
 
 <section id="caso"><div class="wrap">
   <h2>Caso real: la escalera medida de Nei</h2>
-  <p class="sub">Nei Maldaner (ARCKHÉ) ejecutó el medidor con sus propios registros de los últimos 30 días, hasta el 12/11/2026: 16.228 sesiones de trabajo y 133.885 acciones de la IA. 1.057 sesiones fueron conversaciones con él; las demás se iniciaron mediante scripts, bots y tareas programadas. En el video del 12/11 mostró un 64%, medido con el kit <a href="https://linnoff88-dev.github.io/arckhe-/guia/" target="_blank" rel="noopener">relogio-2027</a>, que usa otra escala. Este kit cuenta como «funciona sola» solo la sesión iniciada por un script, bot o tarea programada con hasta 2 mensajes; si conversaste 3 veces o más, cuenta como conversación, aunque haya sido mediante la app o el bot. Con esta escala da un 56,2%. El número cambia según la escala y el intervalo de días: por eso la escala queda escrita y la medición se repite cada día.</p>
+  <p class="sub">Nei Maldaner (ARCKHÉ) ejecutó el medidor con sus propios registros de los últimos 30 días, hasta el 12/11/2026: 16.228 sesiones de trabajo y 133.885 acciones de la IA. 1.057 sesiones fueron conversaciones con él; las demás se iniciaron mediante scripts, bots y tareas programadas. En el video del 12/11 mostró un 64%, medido con el kit <a href="https://linnoff88-dev.github.io/arckhe-nivel-ia/guia/" target="_blank" rel="noopener">relogio-2027</a>, que usa otra escala. Este kit cuenta como «funciona sola» solo la sesión iniciada por un script, bot o tarea programada con hasta 2 mensajes; si conversaste 3 veces o más, cuenta como conversación, aunque haya sido mediante la app o el bot. Con esta escala da un 56,2%. El número cambia según la escala y el intervalo de días: por eso la escala queda escrita y la medición se repite cada día.</p>
   <div class="charts">
     <div class="chart"><h3>La IA conduce el 56,2% del trabajo medido</h3><p class="cap">Parte del tiempo de trabajo con IA en cada peldaño (AL4 + AL5 = la IA conduce)</p>
       <div class="hb">
@@ -320,7 +321,7 @@
   <div class="grid g3" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div class="card"><h3>🔒 A. Desde la terminal</h3><p>Ejecutas los comandos (<a href="#passo-certificado">paso a paso</a>) y abres el certificado en el navegador. Nada sale de tu computadora. <b>Usa esta forma si tus datos son confidenciales</b>: trabajo de clientes, contrato de confidencialidad, proyecto que no puede aparecer.</p></div><div class="card"><h3>💬 B. Pidiéndoselo a tu IA</h3><p>Claude Code o Codex ejecuta los mismos comandos y después lee el informe para resumírtelo. Esa lectura forma parte de la conversación, y la conversación pasa por el servidor del proveedor (Anthropic u OpenAI), como cualquier otra sesión tuya. El informe muestra los nombres de tus tareas y las conexiones utilizadas: programas, agentes, skills y sitios a los que accedió la IA. El texto de tus pedidos solo queda en <code>registro/sessoes.json</code>, y la IA no necesita abrir ese archivo. Estos nombres pueden revelar el nombre de un cliente o de un proyecto.</p></div></div>
   <h3 style="margin-top:1.6em">Forma B, la más fácil: pídeselo a tu IA</h3>
   <p>Abre <b>Claude Code</b> o <b>Codex</b> en tu computadora, pega el pedido de abajo (cambia el nombre) y espera unos minutos. Descarga el kit, mide, genera el certificado y lo abre en el navegador.</p>
-  <div class="box" style="user-select:all"><p>Descarga el kit https://github.com/linnoff88-dev/nivel-ia en una carpeta nivel-ia (si ya existe, úsala), mide mis últimos 30 días con <code>python3 medir/nivel.py varrer --dias 30</code> y <code>python3 medir/nivel.py relatorio --lang es</code>, genera mi certificado con <code>python3 medir/certificado.py --nome "Tu Nombre" --lang es</code> y abre el certificado en el navegador. Al final, dime dónde quedaron el certificado y el informe y resume en 3 líneas qué resultado dio. No abras el archivo registro/sessoes.json ni envíes mis datos a ningún otro servicio ni sitio.</p></div>
+  <div class="box" style="user-select:all"><p>Descarga el kit https://github.com/linnoff88-dev/arckhe-nivel-ia en una carpeta nivel-ia (si ya existe, úsala), mide mis últimos 30 días con <code>python3 medir/nivel.py varrer --dias 30</code> y <code>python3 medir/nivel.py relatorio --lang es</code>, genera mi certificado con <code>python3 medir/certificado.py --nome "Tu Nombre" --lang es</code> y abre el certificado en el navegador. Al final, dime dónde quedaron el certificado y el informe y resume en 3 líneas qué resultado dio. No abras el archivo registro/sessoes.json ni envíes mis datos a ningún otro servicio ni sitio.</p></div>
   <p class="mut">¿Quieres 90 días? Agrega al pedido: "mide 90 días en una carpeta aparte (<code>--registro /tmp/n90</code>), sin modificar el registro diario". Antes, ten en cuenta que Claude Code borra los registros de más de 30 días, a menos que aumentes <code>cleanupPeriodDays</code> en su configuración (p. ej., 365) y esperes a que se acumule el historial. Lo que ya se borró no se puede recuperar. Si los registros cubren menos días de los que pediste, el medidor lo avisa en el informe y en el certificado.</p>
     <h3 style="margin-top:1.6em">¿Trabajas en varias máquinas?</h3>
   <p>Ejecuta el kit en cada máquina. Cada una genera <b>tres cosas separadas</b>: el <b>certificado de la máquina</b> ("de la máquina Notebook"), el archivo <code>medicao-&lt;máquina&gt;-AAAA-MM-DD.json</code> para sumar (solo números, conexiones y el nombre de la tarea; sin el texto de tus solicitudes y sin las carpetas) y, después de unirlos, el <b>certificado general</b> ("de 3 máquinas"). Para unirlos, lleva los archivos de medición a una sola máquina o indica la ruta de cada una (<code>usuario@host:/caminho/do/registro</code>). La misma conversación nunca se cuenta dos veces. <a href="#passo-maquinas">Paso a paso ↓</a></p>
@@ -380,7 +381,7 @@
 <section id="guia"><div class="wrap">
   <h2>Guía de uso</h2>
   <div class="step"><div class="b">1</div><div><h3>Descarga el kit</h3><p>Una carpeta, sin instalación. Si no tienes git, usa el ZIP de los requisitos previos.</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/nivel-ia</span> && <span class="k">cd</span> nivel-ia</pre></div></div>
+<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-nivel-ia</span> && <span class="k">cd</span> nivel-ia</pre></div></div>
   <div class="step"><div class="b">2</div><div><h3>Mide los últimos 30 días</h3><p>Lee los registros de esta computadora y guarda <code>registro/sessoes.json</code> (fuera de git).</p>
 <pre><span class="k">python3 medir/nivel.py varrer</span> --dias 30   <span class="c"># "16701 sessões (9820 Claude Code, 6881 Codex) em 30 dias"</span></pre></div></div>
   <div class="step"><div class="b">3</div><div><h3>Lee el informe</h3><p>Escalera, tareas, próximo peldaño, quién puede subir o bajar y conexiones. Está en <code>registro/relatorio.md</code>. Las sesiones de fondo de otros programas se excluyen; por eso el informe cuenta un poco menos que el escaneo. Nota: el informe, la salida de los comandos y los nombres de las columnas de kit/papel-modelo.csv están en portugués (data, tarefa, nivel, minutos, conexao, corrigi, grave); el programa también acepta en la hoja los nombres en español (fecha, tarea, conexión) y sí. Al final aparece <b>"Tu plan para subir"</b>: las 3 tareas que más influyen en tu número y el paso para cada una.</p>
@@ -412,7 +413,7 @@
   <h2>Del inicio al certificado en PDF</h2>
   <p class="sub">Necesitas Linux o Mac (en Windows, usa WSL), Python 3.9 o posterior (<code>python3 --version</code>) y haber usado Claude Code o Codex en esta máquina, porque el certificado se genera a partir de sus registros. Si solo usas ChatGPT en el navegador, usa la ficha de papel.</p>
   <div class="step"><div class="b">1</div><div><h3>Descarga el kit</h3><p>Sin git: descarga el ZIP (https://github.com/linnoff88-dev/arckhe-nivel-ia/archive/refs/heads/main.zip), descomprímelo y entra en la carpeta.</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/nivel-ia</span>
+<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-nivel-ia</span>
 <span class="k">cd</span> nivel-ia</pre></div></div>
   <div class="step"><div class="b">2</div><div><h3>Mide los últimos 30 días</h3><p>Lee los registros de Claude Code y Codex de esta máquina. No sale nada de la computadora.</p>
 <pre><span class="k">python3</span> medir/nivel.py varrer --dias 30</pre></div></div>
@@ -446,7 +447,7 @@
 <footer><div class="wrap">
   <div class="pill">Python 3</div><div class="pill">sin red, sin API</div><div class="pill">hoja de papel</div>
   <p style="margin-top:18px">nivel-ia · kit abierto y gratuito ·
-    <a href="https://github.com/linnoff88-dev/nivel-ia">github.com/linnoff88-dev/nivel-ia</a> ·
+    <a href="https://github.com/linnoff88-dev/arckhe-nivel-ia">github.com/linnoff88-dev/arckhe-nivel-ia</a> ·
     <a class="ARCKHÉ" href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a></p>
 </div></footer>
 <script>
