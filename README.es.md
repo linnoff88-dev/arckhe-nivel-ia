@@ -98,4 +98,4 @@ Terminal, Python 3.9 o posterior (solo biblioteca estándar, sin instalar nada) 
 
 `registro/` queda fuera de git. Se guarda una versión breve del primer pedido de cada sesión, con las claves, los correos electrónicos y los números largos reemplazados por `[oculto]`.
 
-Licencia MIT · kit abierto y gratuito · [ARCKHÉ AI](https://ARCKHÉ AI)
+Licencia MIT · kit abierto y gratuito · [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-ai/)

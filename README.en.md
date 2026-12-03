@@ -98,4 +98,4 @@ Terminal, Python 3.9 or newer (standard library only, nothing to install), and g
 
 `registro/` is excluded from git. The first request from each session is stored in a shortened form, with keys, emails, and long numbers replaced by `[oculto]`.
 
-MIT License · open and free kit · [ARCKHÉ AI](https://ARCKHÉ AI)
+MIT License · open and free kit · [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-ai/)
