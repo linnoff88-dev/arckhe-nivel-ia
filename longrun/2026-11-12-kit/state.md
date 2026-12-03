@@ -6,7 +6,7 @@
 - exemplo/relatorio-agregado.json regerado; Caso real PT reescrito e EN/ES retraduzidos pelo ARCKHÉ-traduz (só o trecho); regra AL5 atualizada em guia/README/ESCADA nos 3 idiomas. Commit b055839.
 - systemd/instalar.sh rodado: timer nivel-ia 06:20.
 - GitHub: linnoff88-dev/nivel-ia público, Pages por Actions; 3 guias + 3 fichas + banners = 200.
-- Portal: 9bf6c61 (card + projectUpdatesData + EN/ES 10214), ARCKHÉbuscas df35321, ARCKHÉpro c6af002.
+- Portal: 9bf6c61 (card + projectUpdatesData + EN/ES 10214), ARCKHÉbuscas df35321, ARCKHÉ AI c6af002.
 - Telegram ARCKHÉ.AGENTES: tópico 7175, MENU msg 7193.
 - Vídeo com avatar (escolha do Nei): lives1 OO92qphODKE (legenda nêo sobe nos lives), embutido no guia PT/EN/ES (#video, b7aa87e), quadro de vídeos do portal 6c807f0, link no ARCKHÉytbot (msg 3544). lives1 nêo tem marca no Metricool: nêo foi.
 
