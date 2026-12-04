@@ -1,6 +1,6 @@
 # nivel-ia: What rung is AI on in your work?
 
-[![AI Ladder: AL1 to AL5](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-nivel-ia/guia/en/)
+[![AI Ladder: AL1 to AL5](https://linnoff88-dev.github.io/arckhe-nivel-ia/guia/)](https://linnoff88-dev.github.io/arckhe-nivel-ia/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 

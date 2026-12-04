@@ -1,6 +1,6 @@
 # nivel-ia: ¿en qué peldaño está la IA en tu trabajo?
 
-[![Escalera de la IA: AL1 a AL5](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-nivel-ia/guia/es/)
+[![Escalera de la IA: AL1 a AL5](https://linnoff88-dev.github.io/arckhe-nivel-ia/guia/)](https://linnoff88-dev.github.io/arckhe-nivel-ia/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
