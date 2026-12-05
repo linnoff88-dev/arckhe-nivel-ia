@@ -1,71 +1,73 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ficha da escada AL1–AL5</title>
-<style>
-  @page { size: A4 landscape; margin: 12mm; }
-  * { box-sizing: border-box; }
-  body { font-family: "Sora", system-ui, sans-serif; color: #0a0a14; background: #fff; margin: 0; padding: 16px; }
-  h1 { font-size: 20px; margin: 0 0 4px; }
-  .sub { font-size: 12px; color: #444; margin: 0 0 10px; }
-  .escada { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
-  .degrau { border: 1.5px solid #0a0a14; border-radius: 6px; padding: 6px 8px; font-size: 11px; line-height: 1.35; }
-  .degrau b { display: block; font-size: 13px; }
-  .degrau:nth-child(5) { background: #6C67BD; }
-  table { width: 100%; border-collapse: collapse; font-size: 12px; }
-  th { background: #0a0a14; color: #fff; text-align: left; padding: 6px; font-weight: 600; }
-  td { border: 1px solid #999; height: 26px; padding: 2px 6px; }
-  .rodape { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 11px; margin-top: 10px; line-height: 1.4; }
-  .rodape div { border: 1px dashed #999; border-radius: 6px; padding: 6px 8px; }
-  .marca { font-size: 10px; color: #666; margin-top: 8px; }
-  @media print { body { padding: 0; } }
-</style>
-</head>
-<body>
-<h1>Ficha da escada: em que degrau está cada tarefa?</h1>
-<p class="sub">Uma linha cada vez que fizer uma tarefa. Crítica = um erro causa prejuízo público, financeiro ou de segurança (publicar, cliente, dinheiro, servidor, e-mail). Quando mudar de degrau, a conta daquela tarefa recomeça. As colunas sêo as mesmas do medidor automático do kit, para quem quiser digitar depois.</p>
-
-<div class="escada">
-  <div class="degrau"><b>AL1 · Você faz sozinho</b>A IA nêo entra.</div>
-  <div class="degrau"><b>AL2 · A IA ajuda</b>Você pergunta, ela responde, você faz.</div>
-  <div class="degrau"><b>AL3 · A IA colabora</b>Juntos, passo a passo. Você conduz.</div>
-  <div class="degrau"><b>AL4 · A IA conduz</b>Ela prepara tudo, você revisa antes de sair.</div>
-  <div class="degrau"><b>AL5 · Roda sozinha</b>Timer, regra e alarme, sem você no meio.</div>
-</div>
-
-<table>
-  <thead><tr><th style="width:10%">Data<br><small>dd/mm/aaaa</small></th><th style="width:24%">Tarefa</th><th style="width:7%">Crítica?<br><small>s / n</small></th><th style="width:8%">Degrau<br><small>1 a 5</small></th><th style="width:7%">Minutos</th><th style="width:20%">Conexêo usada<br><small>qual IA, programa, site, e-mail ou pasta</small></th><th style="width:13%">Corrigi?<br><small>n = nêo · p = pequena · g = grande ou nêo ajudou</small></th><th style="width:11%">Erro grave?<br><small>s / n</small></th></tr></thead>
-  <tbody>
-    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-  </tbody>
-</table>
-
-<div class="rodape">
-  <div><b>Subir um degrau</b> (uma tarefa por vez; quem decide é você, olhando esta ficha):<br>
-    AL1→AL2: sem critério, comece a perguntar à IA e anote AL2.<br>
-    AL2→AL3: nas últimas 10 vezes, no máximo 1 com g.<br>
-    AL3→AL4: nas últimas 20 vezes, no máximo 2 com g.<br>
-    AL4→AL5: nas últimas 50 vezes, no máximo 2 com g e nenhum erro grave; com horário, alarme e volta. Tarefa crítica (publicar, cliente, dinheiro, servidor, e-mail) para no AL4.</div>
-  <div><b>Descer um degrau</b> naquela tarefa:<br>
-    1 erro grave (saiu errado para fora, perdeu dado, gastou o que nêo devia),<br>
-    ou 3 vezes com g nas últimas 10,<br>
-    ou mudou a ferramenta ou o processo.<br>
-    Anote o motivo. Descer é o registro funcionando.</div>
-</div>
-<p class="marca">nivel-ia · kit aberto e gratuito · ARCKHÉ AI</p>
-</body>
-</html>
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Ficha da escada AL1–AL5</title> <style>@page{size:A4 landscape;margin:12mm}*{box-sizing:border-box}body{font-family:Sora,system-ui,sans-serif;color:#0a0a14;background:#fff;margin:0;padding:16px}h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:#444;margin:0 0 10px}.escada{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}.degrau{border:1.5px solid #0a0a14;border-radius:6px;padding:6px 8px;font-size:11px;line-height:1.35}.degrau b{display:block;font-size:13px}.degrau:nth-child(5){background:#6c67bd}table{width:100%;border-collapse:collapse;font-size:12px}th{background:#0a0a14;color:#fff;text-align:left;padding:6px;font-weight:600}td{border:1px solid #999;height:26px;padding:2px 6px}.rodape{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:11px;margin-top:10px;line-height:1.4}.rodape div{border:1px dashed #999;border-radius:6px;padding:6px 8px}.marca{font-size:10px;color:#666;margin-top:8px}@media print{body{padding:0}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <h1>Ficha da escada: em que degrau está cada tarefa?</h1> <p class="sub">Uma linha cada vez que fizer uma tarefa. Crítica = um erro causa prejuízo público, financeiro ou de segurança (publicar, cliente, dinheiro, servidor, e-mail). Quando mudar de degrau, a conta daquela tarefa recomeça. As colunas são as mesmas do medidor automático do kit, para quem quiser digitar depois.</p> <div class="escada"> <div class="degrau"><b>AL1 · Você faz sozinho</b>A IA não entra.</div> <div class="degrau"><b>AL2 · A IA ajuda</b>Você pergunta, ela responde, você faz.</div> <div class="degrau"><b>AL3 · A IA colabora</b>Juntos, passo a passo. Você conduz.</div> <div class="degrau"><b>AL4 · A IA conduz</b>Ela prepara tudo, você revisa antes de sair.</div> <div class="degrau"><b>AL5 · Roda sozinha</b>Timer, regra e alarme, sem você no meio.</div> </div> <table> <thead><tr><th style="width:10%">Data<br><small>dd/mm/aaaa</small></th><th style="width:24%">Tarefa</th><th style="width:7%">Crítica?<br><small>s / n</small></th><th style="width:8%">Degrau<br><small>1 a 5</small></th><th style="width:7%">Minutos</th><th style="width:20%">Conexão usada<br><small>qual IA, programa, site, e-mail ou pasta</small></th><th style="width:13%">Corrigi?<br><small>n = não · p = pequena · g = grande ou não ajudou</small></th><th style="width:11%">Erro grave?<br><small>s / n</small></th></tr></thead> <tbody> <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr> <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr> <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr> <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr> <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr> <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr> <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr> <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr> <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr> <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr> <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr> <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr> </tbody> </table> <div class="rodape"> <div><b>Subir um degrau</b> (uma tarefa por vez; quem decide é você, olhando esta ficha):<br> AL1→AL2: sem critério, comece a perguntar à IA e anote AL2.<br> AL2→AL3: nas últimas 10 vezes, no máximo 1 com g.<br> AL3→AL4: nas últimas 20 vezes, no máximo 2 com g.<br> AL4→AL5: nas últimas 50 vezes, no máximo 2 com g e nenhum erro grave; com horário, alarme e volta. Tarefa crítica (publicar, cliente, dinheiro, servidor, e-mail) para no AL4.</div> <div><b>Descer um degrau</b> naquela tarefa:<br> 1 erro grave (saiu errado para fora, perdeu dado, gastou o que não devia),<br> ou 3 vezes com g nas últimas 10,<br> ou mudou a ferramenta ou o processo.<br> Anote o motivo. Descer é o registro funcionando.</div> </div> <p class="marca">nivel-ia · kit aberto e gratuito · ARCKHÉ AI</p> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
