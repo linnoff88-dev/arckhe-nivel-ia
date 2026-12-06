@@ -31,7 +31,7 @@ La escalera completa, con **cómo subir cada peldaño y cuándo bajar**, está e
 Quién lo hace: 🧠 tú · ⚙️ script o temporizador
 
 1. 🧠 **Lee la escalera** y elige 3 tareas que haces todas las semanas: [ESCADA.md (en portugués)](ESCADA.md).
-2. 🧠 **En papel:** imprime la ficha (https://linnoff88-dev.github.io/arckhe-nivel-ia/arckhe-/kit/ficha-papel.es.html) y anota una línea por tarea (fecha, tarea, ¿crítica? s/n, peldaño 1 a 5, minutos, conexión usada, ¿corregí? n/p/g, ¿error grave? s/n). Sirve para cualquier IA y para lo que haces sin IA (AL1).
+2. 🧠 **En papel:** imprime la ficha (https://linnoff88-dev.github.io/arckhe-nivel-ia/kit/ficha-papel.es.html) y anota una línea por tarea (fecha, tarea, ¿crítica? s/n, peldaño 1 a 5, minutos, conexión usada, ¿corregí? n/p/g, ¿error grave? s/n). Sirve para cualquier IA y para lo que haces sin IA (AL1).
 3. 🧠 **Digitaliza la ficha** (opcional): copia `kit/papel-modelo.csv` en `registro/papel.csv`, ábrelo en una hoja de cálculo, escribe las líneas y guárdalo como CSV. Compruébalo con `python3 medir/nivel.py papel`. Si solo usas la ficha, puedes omitir los pasos 4 y 6: el informe sale solo con ella.
 4. ⚙️ **Automático:** `python3 medir/nivel.py varrer --dias 30` lee los registros de Claude Code y Codex de esta computadora y los guarda en `registro/sessoes.json`.
 5. ⚙️ **Informe:** `python3 medir/nivel.py relatorio --lang es` genera la escalera, las tareas, el próximo peldaño de cada una, las conexiones, «quién puede subir ahora» y **«Tu plan para subir»** (las 3 tareas que más mueven tu número, con la ganancia en puntos y el paso concreto de cada una; el plan queda en el informe, no en el certificado) en `registro/relatorio.md` (combina la ficha en papel si existe).

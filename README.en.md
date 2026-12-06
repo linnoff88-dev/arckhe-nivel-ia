@@ -31,7 +31,7 @@ The complete ladder, including **how to move up each rung and when to move down*
 Who does what: 🧠 you · ⚙️ script or timer
 
 1. 🧠 **Read the ladder** and choose 3 tasks you do every week: [ESCADA.md](ESCADA.md) (in Portuguese).
-2. 🧠 **On paper:** print the form (https://linnoff88-dev.github.io/arckhe-nivel-ia/arckhe-/kit/ficha-papel.en.html) and write one line per task (date, task, critical? y/n, rung 1 to 5, minutes, connection used, fixed? n/p/g, serious error? y/n). It works with any AI and for work you do without AI (AL1).
+2. 🧠 **On paper:** print the form (https://linnoff88-dev.github.io/arckhe-nivel-ia/kit/ficha-papel.en.html) and write one line per task (date, task, critical? y/n, rung 1 to 5, minutes, connection used, fixed? n/p/g, serious error? y/n). It works with any AI and for work you do without AI (AL1).
 3. 🧠 **Enter the form data** (optional): copy `kit/papel-modelo.csv` to `registro/papel.csv`, open it in a spreadsheet, enter the rows, and save as CSV. Dates on the form must use yyyy-mm-dd (mm/dd/yyyy is read incorrectly). Check it with `python3 medir/nivel.py papel`. If you only use the form, you can skip steps 4 and 6: the report will use only the form data.
 4. ⚙️ **Automatic:** `python3 medir/nivel.py varrer --dias 30` reads Claude Code and Codex logs from this machine and writes `registro/sessoes.json`.
 5. ⚙️ **Report:** `python3 medir/nivel.py relatorio --lang en` builds the ladder, tasks, next rung for each task, connections, “who can move up now” and **“Your plan to move up”** (the 3 tasks that move your number the most, with the gain in points and a concrete step for each; the plan stays in the report, not on the certificate) in `registro/relatorio.md` (and includes the paper form if one exists).

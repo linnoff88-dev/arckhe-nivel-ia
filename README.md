@@ -99,4 +99,4 @@ Terminal, Python 3.9 ou mais novo (só biblioteca padrão, sem instalar nada) e 
 
 `registro/` fica fora do git. O primeiro pedido de cada sessão é guardado curto e com chaves, e-mails e números longos trocados por `[oculto]`.
 
-Licença MIT · kit aberto e gratuito · [https://linnoff88-dev.github.io/arckhe-nivel-ia](https://linnoff88-dev.github.io/arckhe-nivel-ia)
+Licença MIT · kit aberto e gratuito · [https://linnoff88-dev.github.io/arckhe-nivel-ia/](https://linnoff88-dev.github.io/arckhe-nivel-ia/)
